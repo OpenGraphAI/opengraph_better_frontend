@@ -1,16 +1,21 @@
-# OpenGraph AI flow model
+# OpenGraph AI website
 
-Standalone light-mode Anime.js prototype showing multimodal inputs becoming an agent-ready context graph.
+The marketing site and documentation for [OpenGraph AI](https://opengraphai.io): the
+landing page, three product pages, four use-case pages and nine docs pages. Plain HTML,
+CSS and JavaScript built with Vite; see `../WEBSITE_ARCHITECTURE.md` for where everything lives.
 
 ```bash
 npm install
-npm run dev
+npm run dev     # local preview at http://localhost:5173
+npm test        # layout data and Markdown renderer tests
+npm run build   # finished site in dist/
 ```
 
-Current deployable frontend lives in `dist/`.
+`node scripts/check-pages.mjs` (after a build) loads every product and use-case page at
+phone and desktop widths and fails on overflow or console errors.
 
-`npm run build` also renders all seven documentation pages to static HTML and
-generates `dist/sitemap.xml`. Deploy the entire `dist/` directory with directory
+`npm run build` also renders all nine documentation pages and the seven product and
+use-case pages to static HTML and generates `dist/sitemap.xml`. Deploy the entire `dist/` directory with directory
 index support so `/docs/reference/cli/` serves its `index.html`. Existing `#/…`
 documentation links still resolve in the client. Canonicals and the sitemap use
 `https://opengraphai.io`, the site's existing public domain.

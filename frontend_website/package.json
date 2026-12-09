@@ -1,5 +1,5 @@
 {
-  "name": "opengraph-flow-model",
+  "name": "opengraph-ai-website",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test scripts/",
+    "test": "node --test scripts/*.test.mjs",
     "perf": "node scripts/perf-check.mjs",
     "export:graph-loop": "node scripts/export-graph-loop.mjs"
   },

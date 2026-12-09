@@ -37,14 +37,3 @@ export const hump = (x) => (x <= 0 || x >= 1 ? 0 : Math.sin(Math.PI * x));
 /** Loop-periodic oscillation: `cycles` must be an integer to stay seamless. */
 export const wave = (t, cycles, phase = 0) =>
   Math.sin((TAU * cycles * t) / LOOP + phase);
-
-/** Deterministic PRNG so every render of frame N is identical. */
-export function createRandom(seed) {
-  let state = seed >>> 0;
-  return () => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let r = Math.imul(state ^ (state >>> 15), 1 | state);
-    r ^= r + Math.imul(r ^ (r >>> 7), 61 | r);
-    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
-  };
-}

@@ -1,6 +1,6 @@
 # OpenGraph AI website
 
-The marketing site and documentation for [OpenGraph AI](https://opengraphai.io), the open-source context layer that turns images, text, and tables into knowledge graphs that AI agents can query over MCP or a CLI.
+The official website and documentation for [OpenGraph AI](https://opengraphai.io), the open-source context layer that turns images, text, and tables into knowledge graphs that AI agents can query over MCP or a CLI.
 
 Live site: **https://opengraphai.io**
 
@@ -19,7 +19,7 @@ Models and samples: [Hugging Face](https://huggingface.co/OpenGraph-AI) · Try i
 - **Use-case pages**: Robotics, Image and video search, Multimodal agents, and Research.
 - **Docs**: quickstart, Claude MCP setup, concepts, and CLI and MCP tool reference, with a built-in Ask assistant.
 - **SEO**: every page ships as static HTML with canonical URLs, Open Graph tags, structured data, and a sitemap.
-- **Themes and devices**: light and dark mode, tested down to phone-sized screens.
+- **Themes and devices**: a light site, with light and dark modes in the docs, tested down to phone-sized screens.
 
 ## Tech stack
 
@@ -27,7 +27,7 @@ Models and samples: [Hugging Face](https://huggingface.co/OpenGraph-AI) · Try i
 - [Anime.js](https://animejs.com) and [Lenis](https://lenis.darkroom.engineering) for motion and smooth scrolling
 - [Three.js](https://threejs.org) for the landing-page graph animation
 - [marked](https://marked.js.org) and [highlight.js](https://highlightjs.org) for Markdown pages and code blocks
-- [Lucide](https://lucide.dev) icons
+- [Phosphor](https://phosphoricons.com) icons in the docs
 - Hosted on [Vercel](https://vercel.com)
 
 ## Project structure
@@ -41,8 +41,7 @@ Models and samples: [Hugging Face](https://huggingface.co/OpenGraph-AI) · Try i
 │   ├── src/                # Page scripts, styles, and the graph animation
 │   ├── scripts/            # Build-time page and sitemap generation
 │   └── public/             # Logo, social card, hero video, and images
-├── docs/superpowers/specs/ # Design notes for larger site changes
-└── web/                    # Earlier React component sketches, kept for reference
+└── docs/superpowers/specs/ # Design notes for larger site changes
 ```
 
 ## Branches
