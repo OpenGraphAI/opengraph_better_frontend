@@ -18,7 +18,7 @@
   overflow: hidden;
   border: 1px solid rgb(var(--ground-ink-rgb) / 0.08);
   border-radius: clamp(16px, 2vw, 24px);
-  background: radial-gradient(100% 90% at 75% 0%, #fff 0%, #f4f1ea 55%, #ebe6dc 100%);
+  background: var(--paper);
   perspective: 1800px;
 }
 

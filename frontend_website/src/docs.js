@@ -4,38 +4,7 @@ import bash from "highlight.js/lib/languages/bash";
 import json from "highlight.js/lib/languages/json";
 import markdown from "highlight.js/lib/languages/markdown";
 import plaintext from "highlight.js/lib/languages/plaintext";
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUp,
-  ArrowUpRight,
-  BookOpen,
-  Check,
-  CircleAlert,
-  Code2,
-  Copy,
-  ExternalLink,
-  FileCode2,
-  FileText,
-  GitFork,
-  Image as ImageIcon,
-  Menu,
-  Moon,
-  Network,
-  Plug,
-  Rocket,
-  RotateCcw,
-  Search,
-  Send,
-  Sparkles,
-  SquarePen,
-  SquareTerminal,
-  Sun,
-  Table,
-  Wrench,
-  X,
-  createIcons,
-} from "lucide";
+import { renderIcons } from "./icons.js";
 import "./docs.css";
 import { docsPages, docsSchema, siteUrl } from "./site-metadata.js";
 
@@ -64,44 +33,14 @@ const markdownBySource = {
 
 const pageIcons = {
   introduction: "book-open",
-  "getting-started/quickstart": "rocket",
+  "getting-started/quickstart": "lightning",
   "getting-started/claude-mcp": "plug",
-  "concepts/context-graphs": "network",
+  "concepts/context-graphs": "graph",
   "opengraph-image/overview": "image",
   "opengraph-text/overview": "file-text",
   "opengraph-table/overview": "table",
   "reference/mcp-tools": "wrench",
-  "reference/cli": "square-terminal",
-};
-
-const iconSet = {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUp,
-  ArrowUpRight,
-  BookOpen,
-  Check,
-  CircleAlert,
-  Code2,
-  Copy,
-  ExternalLink,
-  FileCode2,
-  GitFork,
-  Image: ImageIcon,
-  Menu,
-  Moon,
-  Network,
-  Plug,
-  Rocket,
-  RotateCcw,
-  Search,
-  Send,
-  Sparkles,
-  SquarePen,
-  SquareTerminal,
-  Sun,
-  Wrench,
-  X,
+  "reference/cli": "terminal-window",
 };
 
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
@@ -236,7 +175,7 @@ hljs.registerLanguage("markdown", markdown);
 hljs.registerLanguage("text", plaintext);
 
 function refreshIcons() {
-  createIcons({ icons: iconSet });
+  renderIcons();
 }
 
 function renderNavigation() {
@@ -245,7 +184,7 @@ function renderNavigation() {
       <h2>${escapeHtml(group.title)}</h2>
       ${group.pages.map((page) => `
         <a class="docs-nav-link" href="${pathFor(page.slug)}" data-page-slug="${page.slug}">
-          <i data-lucide="${pageIcons[page.slug] || "book-open"}" aria-hidden="true"></i>
+          <i data-icon="${pageIcons[page.slug] || "book-open"}" aria-hidden="true"></i>
           <span>${escapeHtml(page.title)}</span>
         </a>
       `).join("")}
@@ -329,15 +268,15 @@ function decorateArticle(page) {
     const copyAction = document.createElement("button");
     copyAction.className = "code-action copy-code";
     copyAction.type = "button";
-    copyAction.innerHTML = '<i data-lucide="copy" aria-hidden="true"></i><span>Copy</span>';
+    copyAction.innerHTML = '<i data-icon="copy" aria-hidden="true"></i><span>Copy</span>';
     copyAction.addEventListener("click", async () => {
       const copied = await copyText(code.textContent);
       copyAction.innerHTML = copied
-        ? '<i data-lucide="check" aria-hidden="true"></i><span>Copied</span>'
-        : '<i data-lucide="copy" aria-hidden="true"></i><span>Select code</span>';
+        ? '<i data-icon="check" aria-hidden="true"></i><span>Copied</span>'
+        : '<i data-icon="copy" aria-hidden="true"></i><span>Select code</span>';
       refreshIcons();
       window.setTimeout(() => {
-        copyAction.innerHTML = '<i data-lucide="copy" aria-hidden="true"></i><span>Copy</span>';
+        copyAction.innerHTML = '<i data-icon="copy" aria-hidden="true"></i><span>Copy</span>';
         refreshIcons();
       }, 1400);
     });
@@ -345,7 +284,7 @@ function decorateArticle(page) {
     const askAction = document.createElement("button");
     askAction.className = "code-action ask-code";
     askAction.type = "button";
-    askAction.innerHTML = '<i data-lucide="sparkles" aria-hidden="true"></i><span>Ask</span>';
+    askAction.innerHTML = '<i data-icon="sparkle" aria-hidden="true"></i><span>Ask</span>';
     askAction.setAttribute("aria-label", "Ask the assistant about this code block");
     askAction.addEventListener("click", () => attachCode(code.textContent, language));
 
@@ -374,8 +313,8 @@ function renderPager(activeIndex) {
   const previous = pages[activeIndex - 1];
   const next = pages[activeIndex + 1];
   pager.innerHTML = `
-    ${previous ? `<a href="${pathFor(previous.slug)}" class="pager-previous"><span>Previous</span><b><i data-lucide="arrow-left" aria-hidden="true"></i>${escapeHtml(previous.title)}</b></a>` : "<span></span>"}
-    ${next ? `<a href="${pathFor(next.slug)}" class="pager-next"><span>Next</span><b>${escapeHtml(next.title)}<i data-lucide="arrow-right" aria-hidden="true"></i></b></a>` : "<span></span>"}
+    ${previous ? `<a href="${pathFor(previous.slug)}" class="pager-previous"><span>Previous</span><b><i data-icon="arrow-left" aria-hidden="true"></i>${escapeHtml(previous.title)}</b></a>` : "<span></span>"}
+    ${next ? `<a href="${pathFor(next.slug)}" class="pager-next"><span>Next</span><b>${escapeHtml(next.title)}<i data-icon="arrow-right" aria-hidden="true"></i></b></a>` : "<span></span>"}
   `;
 }
 
@@ -394,8 +333,8 @@ function markdownHeading(page) {
 
 function updatePageActions() {
   markdownButton.innerHTML = showingMarkdown
-    ? '<i data-lucide="book-open" aria-hidden="true"></i><span data-markdown-label>View rendered page</span>'
-    : '<i data-lucide="file-code-2" aria-hidden="true"></i><span data-markdown-label>View as Markdown</span>';
+    ? '<i data-icon="book-open" aria-hidden="true"></i><span data-markdown-label>View rendered page</span>'
+    : '<i data-icon="file-code" aria-hidden="true"></i><span data-markdown-label>View as Markdown</span>';
 }
 
 function renderPage() {
@@ -500,7 +439,7 @@ function renderSearch(query) {
   searchResults.innerHTML = matches.length
     ? `<p class="docs-search-summary">${normalized ? `${matches.length} matching page${matches.length === 1 ? "" : "s"}` : `All documentation · ${matches.length} pages`}</p>${matches.map(({ page, snippet }) => `
       <a href="${pathFor(page.slug)}" role="option" data-search-result>
-        <i data-lucide="${pageIcons[page.slug] || "book-open"}" aria-hidden="true"></i>
+        <i data-icon="${pageIcons[page.slug] || "book-open"}" aria-hidden="true"></i>
         <span><b>${escapeHtml(page.title)}</b><small>${escapeHtml(page.group)}</small><em>${escapeHtml(snippet.slice(0, 128))}</em></span>
       </a>
     `).join("")}`
@@ -561,7 +500,7 @@ function showAssistantContext(label, icon) {
   assistantContext.querySelector("[data-assistant-context-icon]")?.remove();
   assistantContext.insertAdjacentHTML(
     "afterbegin",
-    `<i data-lucide="${icon}" data-assistant-context-icon aria-hidden="true"></i>`,
+    `<i data-icon="${icon}" data-assistant-context-icon aria-hidden="true"></i>`,
   );
   refreshIcons();
 }
@@ -571,7 +510,7 @@ function attachCode(code, language) {
   attachedLang = language;
 
   // Show in bottom floating bar
-  showAssistantContext(`${language.toUpperCase()} code attached`, "code-2");
+  showAssistantContext(`${language.toUpperCase()} code attached`, "code");
   assistantInput.placeholder = `Ask about this ${language.toUpperCase()} code…`;
 
   // Show in right chat drawer
@@ -600,7 +539,7 @@ function clearAttachedCode() {
 function updateThemeButton() {
   const dark = document.documentElement.dataset.docsTheme === "dark";
   themeButton.setAttribute("aria-label", `Switch to ${dark ? "light" : "dark"} mode`);
-  themeButton.innerHTML = `<i data-lucide="${dark ? "sun" : "moon"}" aria-hidden="true"></i><span data-theme-label>${dark ? "Light" : "Dark"}</span>`;
+  themeButton.innerHTML = `<i data-icon="${dark ? "sun" : "moon"}" aria-hidden="true"></i><span data-theme-label>${dark ? "Light" : "Dark"}</span>`;
   refreshIcons();
 }
 
@@ -758,7 +697,7 @@ function createAssistantMessage() {
 function showChatError(message, text) {
   message.innerHTML = `
     <div class="docs-chat-error" role="alert">
-      <i data-lucide="circle-alert" aria-hidden="true"></i>
+      <i data-icon="warning-circle" aria-hidden="true"></i>
       <span>${escapeHtml(text)}</span>
     </div>
   `;
@@ -771,17 +710,17 @@ function addCopyAction(message, text) {
   actions.className = "docs-chat-msg-actions";
   actions.innerHTML = `
     <button type="button" class="docs-chat-msg-copy" aria-label="Copy answer" title="Copy">
-      <i data-lucide="copy" aria-hidden="true"></i>
+      <i data-icon="copy" aria-hidden="true"></i>
     </button>
   `;
   const button = actions.querySelector("button");
   button.addEventListener("click", async () => {
     const copied = await copyText(text);
-    button.innerHTML = `<i data-lucide="${copied ? "check" : "copy"}" aria-hidden="true"></i>`;
+    button.innerHTML = `<i data-icon="${copied ? "check" : "copy"}" aria-hidden="true"></i>`;
     button.title = copied ? "Copied" : "Copy unavailable";
     refreshIcons();
     window.setTimeout(() => {
-      button.innerHTML = '<i data-lucide="copy" aria-hidden="true"></i>';
+      button.innerHTML = '<i data-icon="copy" aria-hidden="true"></i>';
       button.title = "Copy";
       refreshIcons();
     }, 1500);
@@ -941,13 +880,13 @@ copyButton.addEventListener("click", async () => {
   const copied = await copyText(currentPage().markdown);
   copyLabel.textContent = copied ? "Copied" : "Copy unavailable";
   copyButton.querySelector("svg")?.replaceWith();
-  copyButton.insertAdjacentHTML("afterbegin", `<i data-lucide="${copied ? "check" : "copy"}" aria-hidden="true"></i>`);
+  copyButton.insertAdjacentHTML("afterbegin", `<i data-icon="${copied ? "check" : "copy"}" aria-hidden="true"></i>`);
   refreshIcons();
   showToast(copied ? "Page copied as Markdown" : "Could not copy this page");
   window.setTimeout(() => {
     copyLabel.textContent = "Copy page";
     copyButton.querySelector("svg")?.replaceWith();
-    copyButton.insertAdjacentHTML("afterbegin", '<i data-lucide="copy" aria-hidden="true"></i>');
+    copyButton.insertAdjacentHTML("afterbegin", '<i data-icon="copy" aria-hidden="true"></i>');
     refreshIcons();
   }, 1600);
 });

@@ -13,9 +13,12 @@ renders/
 # The landing page loop cuts are site assets and must ship with deploys.
 !frontend_website/public/video/graph-loop-*.mp4
 claude-desktop-mockup/
+.claude/skills/
 .claude/worktrees/
+.claude/settings.local.json
 
 # Vercel link for deploys run from the repo root
 .vercel/
 .vercel
 .env*
+.DS_Store
