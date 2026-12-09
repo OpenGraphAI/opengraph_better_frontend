@@ -2,15 +2,14 @@
 
 Written from a read of the code on branch `AL-branch` (same as `main` at commit `da0abbd`), 5 December 2026. Line numbers are correct as of that commit and will drift as files change; section names and file paths stay valid longer.
 
-> **Read this first: the repo has three top-level folders, and only one is the website.**
+> **Read this first: the repo has two top-level folders, and only one is the website.**
 >
 > | Folder | What it is |
 > | --- | --- |
 > | `frontend_website/` | **The actual website.** Everything that goes live comes from here. |
-> | `web/` | Leftover sketches from an earlier React/Next.js attempt. Incomplete (it has no `package.json` and cannot run). Not deployed. Ignore it. |
 > | `docs/superpowers/` | Design notes and plans written during past changes. Not part of the site. |
 >
-> Always tell an AI agent: **"The website is in `frontend_website/`. Do not touch `web/`."**
+> Always tell an AI agent: **"The website is in `frontend_website/`."**
 >
 > There are also two different "docs" folders. `docs/` at the repo root is internal design notes. `frontend_website/docs/` is the public documentation section of the website.
 
@@ -25,14 +24,14 @@ Written from a read of the code on branch `AL-branch` (same as `main` at commit 
 | Styling | **Hand-written CSS files** in `frontend_website/src/` | No Tailwind. Colours come from named variables ("design tokens") in `src/theme.css`. |
 | Animation | **Anime.js** (animations), **Lenis** (smooth scrolling), **Three.js** (3D; used only to produce the homepage graph video) | |
 | Content | **Markdown** (simple text files with `#` headings) converted to HTML by **marked**; code colouring by **highlight.js** | Product pages, use-case pages, FAQ, and docs are written as Markdown. |
-| Icons | **Lucide** (docs section only) | |
+| Icons | **Phosphor** (`@phosphor-icons/core`, regular weight; docs section only) | Inlined as SVG by `src/icons.js`. |
 | Server code | One small function, `frontend_website/api/assistant.js`, using **Google Gemini** | Powers the "Ask the documentation" chat box on the docs pages. It is the only part of the site that is not static. |
 | Fonts | **Google Fonts**, loaded from Google's servers | See section 5. |
 
 **Build and deploy**
 
 - All commands run inside `frontend_website/`.
-- `npm install` downloads dependencies (needed once; not currently installed in this checkout).
+- `npm install` downloads dependencies (needed once).
 - `npm run dev` starts a local preview at `http://localhost:5173`.
 - `npm run build` produces the finished site in `frontend_website/dist/`.
 - `npm test` runs automated checks on layout data and the Markdown page renderer.
@@ -57,7 +56,6 @@ Tags: **[CONTENT]** words and images, **[LAYOUT/STYLE]** how things look, **[LOG
 ├── .gitignore / .vercelignore   Which files git and Vercel skip. [CONFIG]
 ├── .claude/launch.json          Preview-server shortcuts for Claude Code. [CONFIG]
 ├── docs/superpowers/            Internal design notes from past work. Not on the site. Ignore.
-├── web/                         Abandoned React sketches. Not deployed. Ignore.
 │
 └── frontend_website/            ★ THE WEBSITE ★
     ├── index.html               The whole homepage: structure and almost all its text. [CONTENT] [LAYOUT/STYLE] — you will edit this most
@@ -65,8 +63,7 @@ Tags: **[CONTENT]** words and images, **[LAYOUT/STYLE]** how things look, **[LOG
     ├── graph-loop.html          Internal preview page used to render the homepage video. Not a public page. [LOGIC]
     ├── package.json             List of dependencies and commands. [CONFIG]
     ├── vite.config.js           Build settings. [CONFIG]
-    ├── README.md                Developer notes (partly outdated). [CONTENT] rarely
-    ├── WEBSITE_PLAN.md          An early content plan. Outdated; the site no longer matches it.
+    ├── README.md                Developer notes: commands, build output, the graph video. [CONTENT] rarely
     │
     ├── content/                 ★ Text for product pages, use-case pages and the FAQ ★
     │   ├── faq.md               Homepage FAQ questions and answers. [CONTENT]
@@ -88,7 +85,7 @@ Tags: **[CONTENT]** words and images, **[LAYOUT/STYLE]** how things look, **[LOG
     │   ├── site-metadata.js     ★ Central settings: list of pages, page titles, search-engine descriptions,
     │   │                          product-page header text and buttons, navigation menu. [CONTENT] [CONFIG]
     │   ├── theme.css            ★ Colour palette. [LAYOUT/STYLE]
-    │   ├── styles.css           Main stylesheet: homepage, nav bar, footer, fonts (about 5,000 lines). [LAYOUT/STYLE]
+    │   ├── styles.css           Main stylesheet: homepage, nav bar, footer, fonts (about 2,500 lines). [LAYOUT/STYLE]
     │   ├── bento.css, bento-demos.css, bento-scenes.css   Styles for the homepage demo-card grid. [LAYOUT/STYLE]
     │   ├── page.css, page-rows.css   Styles for product and use-case pages. [LAYOUT/STYLE]
     │   ├── docs.css             Styles for the docs section (separate look, has dark mode). [LAYOUT/STYLE]
@@ -97,6 +94,7 @@ Tags: **[CONTENT]** words and images, **[LAYOUT/STYLE]** how things look, **[LOG
     │   ├── bento.js             Homepage interactive demo cards (trace, confidence slider, source tabs). [LOGIC]
     │   ├── page.js              Behaviour for product and use-case pages. [LOGIC]
     │   ├── docs.js              Behaviour for docs: sidebar, search, theme toggle, chat. [LOGIC]
+    │   ├── icons.js             Phosphor icons used by the docs (`<i data-icon="name">`). [LOGIC]
     │   ├── site-nav.js          Dropdown and mobile-menu behaviour of the nav bar. [LOGIC]
     │   ├── footer-pixels.js     Animated dot pattern in the footer. [LOGIC]
     │   ├── exchange-animation.js  Animates the "you / agent" chat visuals on product pages. [LOGIC]
@@ -223,22 +221,22 @@ Everything a visitor sees on `/`, top to bottom. "index.html" always means `fron
 
 | # | What the visitor sees | Where the text is | Looks and behaviour |
 | --- | --- | --- | --- |
-| 0 | **Browser tab title, Google description, link-share preview** | index.html lines 7–29 (title on line 11; description on lines 7–10; share-card text lines 19–29) | Share image: `public/social-card.png` |
-| 1 | **Nav bar**: logo, Products / Use Cases / Resources dropdowns, GitHub, LinkedIn and Hugging Face icons, "Try playground" button | Not in index.html (line 66 is only a placeholder). Menu items: `src/site-metadata.js` lines 209–222 plus each page's `navLabel` and `navBlurb`. Button label and social links: `scripts/site-chrome.mjs` lines 3–7 and 42–76. | Style: `src/styles.css` from line 164. Behaviour: `src/site-nav.js` |
-| 2 | **Hero**: headline "Context graphs for agents that need to reason.", two-sentence description, buttons "Try the playground" and "Read documentation" | index.html lines 69–118. Headline 85–88, description 90–93, buttons 95–115 | Style: `src/styles.css` lines 66–660 (headline size and font at line 498). Animated dots and stripes: `src/main.js` `initialiseGraphBackground` (line 150) |
-| 3 | **"OpenGraph AI works with coding agents."** with sub-heading, paragraph, and the looping graph video | index.html lines 120–160. Heading 124, sub-heading 126, paragraph 127–129. Video files named on lines 148–152 | Video files: `public/video/`. Loader: `src/graph-loop/video.js`. The text inside the video is baked into the video; changing it means re-rendering (`npm run export:graph-loop`). Style: `src/styles.css` from line 662 and `src/graph-loop/graph-loop.css` |
-| 4 | **"More context. Less overhead."** A grid of five demo cards (developers call this a "bento grid") | index.html lines 162–568. Section heading on line 166 | Styles: `src/bento.css`, `src/bento-demos.css`, `src/bento-scenes.css` |
-| 4a | Card "Works inside your agent." with the fake Claude Code window | Card text: index.html lines 171–186. The conversation inside the window: `public/mockups/claude-code/session.js` | Window: `public/mockups/claude-code/` |
-| 4b | **Use-case carousel** (4 slides with arrows): Robotics, Image & Video Search, Multimodal AI Agents, Research | index.html lines 188–385. Robotics 190–218 (copy 208–217), Image & Video Search 220–280 (copy 270–279), Multimodal AI Agents 282–313 (copy 303–312), Research 315–368 (copy 358–367). Arrows and counter 371–384 | Behaviour: `src/main.js` `initialiseUseCaseCarousel` (line 1157). Photos: `public/bento/` |
-| 4c | Card "Answers that follow the edges." (phone-on-kitchen-island trace with Replay button) | index.html lines 387–422 | Behaviour: `src/bento.js` |
-| 4d | Card "Every link carries a score." (confidence slider) | index.html lines 424–476 | Behaviour: `src/bento.js`. The sentence under the slider is rewritten live by the script |
-| 4e | Card "Every node points back to its source." (Image / Document / Table tabs) | index.html lines 478–564 | Behaviour: `src/bento.js` |
-| 5 | **"From raw context to a queryable graph."** with the terminal window and CLI / MCP / PYTHON tabs | Heading and intro: index.html lines 574–578. Tab labels 598–623. **The description and code shown for each tab live in `src/main.js` lines 947–995**, not in index.html (the placeholder text on lines 585 and 627–630 is replaced when the page loads) | Behaviour: `src/main.js` `initialiseTerminalDemo` (line 933). Style: `src/styles.css` from line 3077 |
-| 6 | **FAQ "Questions, answered."** | Heading, intro and the "Still have a question?" box: index.html lines 641–655. **The 9 questions and answers: `content/faq.md`** (each `## ` line is a question; the text under it is the answer) | Built by `scripts/faq.mjs`. Style: `src/styles.css` from line 3763 |
-| 7 | **About: "The open context layer for reasoning agents."** with intro paragraph, "Open by design." and four principles | index.html lines 665–707. Heading 670, intro 671–676, principles 684–705 | Animated background: `src/about-graph/`. Style: `src/styles.css` from line 4078 |
-| 8 | **"Talk to us" contact form** (Name, Email, What are you building?) | index.html lines 709–773. Destination address `team@opengraphai.io` appears twice and both must match: index.html line 721 and `src/main.js` line 1217 | Behaviour: `src/main.js` `initialiseContactForm` (line 1222). It opens the visitor's own email app with a pre-filled draft; nothing is sent or stored by the site |
-| 9 | **Footer**: logo, tagline, four link columns (Products, Use cases, Developers, Community), "OPEN SOURCE · APACHE 2.0", "© 2026 OpenGraph AI" | Not in index.html (line 779 is a placeholder). All of it: `scripts/site-chrome.mjs` lines 87–116. Tagline 101–102, columns 88–93, copyright 110–111 | Style: `src/styles.css` from line 4474. Dots: `src/footer-pixels.js` |
-| 10 | **Back-to-top button** (bottom corner) | index.html lines 781–785 | `src/main.js` line 120 |
+| 0 | **Browser tab title, Google description, link-share preview** | index.html lines 6–28 (title on line 10; description on lines 6–9; share-card text lines 18–28) | Share image: `public/social-card.png` |
+| 1 | **Nav bar**: logo, Products / Use Cases / Resources dropdowns, GitHub, LinkedIn and Hugging Face icons, "Try playground" button | Not in index.html (line 65 is only a placeholder). Menu items: `src/site-metadata.js` lines 209–222 plus each page's `navLabel` and `navBlurb`. Button label and social links: `scripts/site-chrome.mjs` lines 3–7 and 42–76. | Style: `src/styles.css` from line 101. Behaviour: `src/site-nav.js` |
+| 2 | **Hero**: headline "Context graphs for agents that need to reason.", two-sentence description, buttons "Try the playground" and "Read documentation" | index.html lines 68–110. Headline 77–80, description 82–85, buttons 87–107 | Style: `src/styles.css` lines 67–562 (headline size, font and gradient at line 407). Animated dots: `src/main.js` `initialiseGraphBackground` (line 149) |
+| 3 | **"OpenGraph AI works with coding agents."** with sub-heading, paragraph, and the looping graph video | index.html lines 112–152. Heading 116, sub-heading 118, paragraph 119–121. Video files named on lines 140–144 | Video files: `public/video/`. Loader: `src/graph-loop/video.js`. The text inside the video is baked into the video; changing it means re-rendering (`npm run export:graph-loop`). Style: `src/styles.css` from line 564 and `src/graph-loop/graph-loop.css` |
+| 4 | **"More context. Less overhead."** A grid of five demo cards (developers call this a "bento grid") | index.html lines 154–560. Section heading on line 158 | Styles: `src/bento.css`, `src/bento-demos.css`, `src/bento-scenes.css` |
+| 4a | Card "Works inside your agent." with the fake Claude Code window | Card text: index.html lines 163–178. The conversation inside the window: `public/mockups/claude-code/session.js` | Window: `public/mockups/claude-code/` |
+| 4b | **Use-case carousel** (4 slides with arrows): Robotics, Image & Video Search, Multimodal AI Agents, Research | index.html lines 180–377. Robotics 182–210 (copy 200–209), Image & Video Search 212–272 (copy 262–271), Multimodal AI Agents 274–305 (copy 295–304), Research 307–360 (copy 350–359). Arrows and counter 363–376 | Behaviour: `src/main.js` `initialiseUseCaseCarousel` (line 642). Photos: `public/bento/` |
+| 4c | Card "Answers that follow the edges." (phone-on-kitchen-island trace with Replay button) | index.html lines 379–414 | Behaviour: `src/bento.js` |
+| 4d | Card "Every link carries a score." (confidence slider) | index.html lines 416–468 | Behaviour: `src/bento.js`. The sentence under the slider is rewritten live by the script |
+| 4e | Card "Every node points back to its source." (Image / Document / Table tabs) | index.html lines 470–556 | Behaviour: `src/bento.js` |
+| 5 | **"From raw context to a queryable graph."** with the terminal window and CLI / MCP / PYTHON tabs | Heading and intro: index.html lines 566–570. Tab labels 590–615. **The description and code shown for each tab live in `src/main.js` lines 432–480**, not in index.html (the placeholder text on lines 577 and 619–622 is replaced when the page loads) | Behaviour: `src/main.js` `initialiseTerminalDemo` (line 418). Style: `src/styles.css` from line 1155 |
+| 6 | **FAQ "Questions, answered."** | Heading, intro and the "Still have a question?" box: index.html lines 633–647. **The 9 questions and answers: `content/faq.md`** (each `## ` line is a question; the text under it is the answer) | Built by `scripts/faq.mjs`. Style: `src/styles.css` from line 1592 |
+| 7 | **About: "The open context layer for reasoning agents."** with intro paragraph, "Open by design." and four principles | index.html lines 657–699. Heading 662, intro 663–668, principles 676–697 | Animated background: `src/about-graph/`. Style: `src/styles.css` from line 1907 |
+| 8 | **"Talk to us" contact form** (Name, Email, What are you building?) | index.html lines 701–765. Destination address `team@opengraphai.io` appears twice and both must match: index.html line 713 and `src/main.js` line 702 | Behaviour: `src/main.js` `initialiseContactForm` (line 707). It opens the visitor's own email app with a pre-filled draft; nothing is sent or stored by the site |
+| 9 | **Footer**: logo, tagline, four link columns (Products, Use cases, Developers, Community), "OPEN SOURCE · APACHE 2.0", "© 2026 OpenGraph AI" | Not in index.html (line 771 is a placeholder). All of it: `scripts/site-chrome.mjs` lines 87–116. Tagline 101–102, columns 88–93, copyright 110–111 | Style: `src/styles.css` from line 2287. Dots: `src/footer-pixels.js` |
+| 10 | **Back-to-top button** (bottom corner) | index.html lines 773–777 | `src/main.js` line 119 |
 
 The nav menu's "FAQ" and "About" links jump to sections 6 and 7. Section `id` names used for such jumps: `#home`, `#how-it-works`, `#use-cases`, `#resources`, `#faq`, `#about`. If an agent renames one, links elsewhere break.
 
@@ -258,41 +256,41 @@ The nav menu's "FAQ" and "About" links jump to sections 6 and 7. Section `id` na
 | Illustrated-row visual types (edges, chips, fan, exchange, terminal) | `scripts/page-rows.mjs`, `src/page-rows.css` | All 7 product and use-case pages | |
 | Film player | `src/films/engine.js`, `parts.js`, `claude.js`, `films.css` | All 7 product and use-case pages | Per-page content is in `src/films/scenes/`. |
 | Photos in `public/bento/` | | Homepage demo cards **and** two films | Replacing a photo changes both. Boxes drawn over photos are positioned by numbers in the code, so a new photo needs new positions. |
-| Playground web address | `src/site-metadata.js` line 18 | Nav button, footer, robotics page | The homepage hero button has its own copy at index.html line 98. |
+| Playground web address | `src/site-metadata.js` line 18 | Nav button, footer, robotics page | The homepage hero button has its own copy at index.html line 90. |
 
 There is **no reusable "button" or "card" component**. Buttons and cards are plain HTML styled by CSS class names (for example `hero-button-primary`, `nav-cta`, `page-button-primary`, `benefit-bento-item`). To restyle "all buttons", an agent must change several CSS rules.
 
 ### Global styles
 
-**Colours: `frontend_website/src/theme.css`.** The file defines three complete palettes ("themes"). Only one is active: **"paper"**, selected by `data-theme="paper"` on line 3 of `index.html` and line 4 of `page.html`. The other two ("lime", "cyanotype") are unused alternatives.
+**Colours: `frontend_website/src/theme.css`.** The file defines one palette ("paper"). It applies to every page through `:root`; the `data-theme="paper"` attribute on each page's `<html>` tag selects the same values.
 
-Current "paper" palette (`src/theme.css` lines 75–129):
+Current palette (`src/theme.css` lines 11–57):
 
 | Token (variable name) | Value | Used for |
 | --- | --- | --- |
-| `--ground` | `#f4f2ed` warm off-white | Page background |
-| `--ground-ink` / `--headline` | `#111317` near-black | Body text and headlines |
-| `--paper` | `#fffaf1` cream | Light card surfaces |
+| `--ground` | `#f7f7f7` light grey | Page background, on every page |
+| `--ground-ink` | `#111317` near-black | Body text and headlines |
+| `--hero-ink-from` / `--hero-ink-to` | `#000000` → `#666666` | Left-to-right gradient on hero headings |
+| `--paper` | `#ffffff` white | Light card surfaces |
 | `--paper-ink-dim` | `#716d65` grey-brown | Secondary text |
-| `--panel` | `#111317` near-black | Dark surfaces (terminal window) |
+| `--panel` | `#181818` near-black | Dark surfaces (terminal window) |
 | `--panel-ink` | `#f5f3ee` | Text on dark surfaces |
 | `--signal` | `#2457d6` blue | **Brand accent**: links, highlights, active states |
 | `--cited` | `#2457d6` blue | Evidence and citation highlights (currently the same blue) |
 
-Most colours also have an `-rgb` twin (for example `--signal-rgb: 36 87 214`) used for transparent tints. **When changing a colour, both must be changed together.** The browser address-bar colour is set separately as `theme-color` (`#f4f3ef`) in `index.html` line 14 and `page.html`.
+Most colours also have an `-rgb` twin (for example `--signal-rgb: 36 87 214`) used for transparent tints. **When changing a colour, both must be changed together.** The browser address-bar colour is set separately as `theme-color` (`#f7f7f7`) in `index.html` line 13 and `page.html`.
 
 The **docs section has its own colours** at the top of `src/docs.css`, with a dark and a light mode. Changing `theme.css` does not change the docs. The fake Claude Code window also has its own colours in `public/mockups/claude-code/styles.css`.
 
-**Fonts.** Loaded from Google Fonts by a `<link>` tag in each HTML file (`index.html` line 58, `page.html`, `docs/index.html`) and named in `src/styles.css` lines 10–12:
+**Fonts.** Loaded from Google Fonts by a `<link>` tag in each HTML file (`index.html` line 57, `page.html`, `docs/index.html`) and named in `src/styles.css` lines 10–12:
 
 | Role | Font | Where used |
 | --- | --- | --- |
-| Body text (`--sans`) | Instrument Sans | Everywhere |
-| Display (`--display`) | Space Grotesk | Product-page headings, some homepage labels |
-| Code and labels (`--mono`) | Azeret Mono | Terminal, tags, small labels |
-| Hero headline | Inter Tight | Homepage hero (`src/styles.css` line 503), product page titles |
-| Pixel-style headings | Jersey 25 | Every homepage section heading below the hero (`src/styles.css` lines 4895–4897) |
-| Docs only | Roboto, JetBrains Mono, Pixelify Sans | `src/docs.css` |
+| Body text (`--sans`) | Geist | Everywhere, including the docs |
+| Display (`--display`) | Geist (same as `--sans`) | Hero headline, product-page titles and headings |
+| Code and labels (`--mono`) | Geist Mono | Terminal, tags, small labels, docs code |
+| Pixel-style headings | Jersey 25 | Every homepage section heading below the hero (`src/styles.css` lines 2451–2454) |
+| Docs wordmark | Pixelify Sans | `src/docs.css` |
 
 To change a font, both places must change: the Google Fonts link (so the font is downloaded) and the CSS (so it is used).
 
@@ -351,39 +349,31 @@ Files in `public/` are addressed on the site without the `public` part: `public/
 
 ## 7. Health check
 
-Nothing below was changed. Items are things I observed in the code; I could not run the build or tests because dependencies are not installed in this checkout.
+Last reviewed 2026-12-09. The build, `npm test` (66 tests) and `scripts/check-pages.mjs` all pass, and no internal link on the built site is broken. The dead homepage code, unused CSS and spare colour themes listed in earlier reviews have been removed.
 
 ### Unused, duplicated, or leftover
 
-1. **`web/` folder**: abandoned React sketches that cannot run. Safe to ignore; a source of confusion for AI agents.
-2. **About 500 lines of dead code in `src/main.js`** (lines 393–906): an older animated "compiler rail" section (`initialiseCompilerRail`) that is never started and has no matching HTML. It still mentions sample labels such as "CUSTOMER CHURN" that an agent might mistake for live content.
-3. **Leftover CSS in `src/styles.css`** for things no longer on the page (a "macbook" mockup, a "modalities dialog", the compiler rail). The file is about 5,000 lines, and some of it styles nothing.
-4. **Two unused colour themes** ("lime", "cyanotype") in `src/theme.css`.
-5. **Unused files**: `public/frames/scene-1..4.webp`; `public/video/graph-loop.webm` (3.5 MB, uploaded to the live site but never loaded); `assets/*.zip`, `assets/Angled-Moon--Streamline-Flex-Remix.png`, `assets/linkedin-svgrepo-com.svg`; `mockups/claude-desktop/`; `blender/`.
-6. **Unused dependency**: `@google/generative-ai` in `package.json` (the code uses the newer `@google/genai`).
-7. **Outdated documents**: `frontend_website/README.md` calls the project a "light-mode prototype" and says "seven documentation pages" (there are nine). `WEBSITE_PLAN.md` describes a different site. The package is still named `opengraph-flow-model`.
-8. **Same value kept in several places**: GitHub, LinkedIn, Hugging Face, and playground web addresses are repeated across `scripts/site-chrome.mjs`, `src/site-metadata.js`, `index.html`, `docs/index.html`, and `scripts/content-pages.mjs`. The contact email is in two places. The terminal demo has placeholder text in `index.html` that differs slightly from the real text in `src/main.js`.
+1. **Unused files**: `public/frames/scene-1..4.webp`; `public/video/graph-loop.webm` (3.5 MB, uploaded to the live site but never loaded); `assets/logo.png` (620 KB), `assets/*.zip`, `assets/Angled-Moon--Streamline-Flex-Remix.png`, `assets/linkedin-svgrepo-com.svg`; `mockups/claude-desktop/`; `blender/`.
+2. **Unused dependency**: `@google/generative-ai` in `package.json` (the code uses the newer `@google/genai`).
+3. **Same value kept in several places**: GitHub, LinkedIn, Hugging Face, and playground web addresses are repeated across `scripts/site-chrome.mjs`, `src/site-metadata.js`, `index.html`, `docs/index.html`, and `scripts/content-pages.mjs`. The contact email is in two places. The terminal demo has placeholder text in `index.html` that differs slightly from the real text in `src/main.js`.
 
 ### Possibly broken or half-finished
 
-9. **Docs top links omit Text and Table.** The row under the docs header links only to OpenGraph Image (`docs/index.html` lines 75–81), although Text and Table docs pages exist.
-10. **Docs sidebar icons for Text and Table are probably missing.** `src/docs.js` asks for icons named "file-text" and "table" (lines 71–72) but does not include them in its icon list (lines 77–105).
-11. **README claims light and dark mode for the site.** Only the docs section has a dark mode. The homepage and product pages are light only.
-12. **Contact form has no backend.** It opens the visitor's email app. Visitors without a configured email app (many people on webmail) cannot contact you this way, and you get no record of attempts.
-13. **Copyright year "© 2026" is hardcoded** (`scripts/site-chrome.mjs` line 111) and will need a manual update.
-14. **Docs chat cost and abuse exposure.** `api/assistant.js` answers any question, not only docs questions, and its rate limit (15 requests a minute per visitor) resets whenever the server function restarts. Usage is billed to your Google account.
+4. **Contact form has no backend.** It opens the visitor's email app. Visitors without a configured email app (many people on webmail) cannot contact you this way, and you get no record of attempts.
+5. **Copyright year "© 2026" is hardcoded** (`scripts/site-chrome.mjs` line 111) and will need a manual update.
+6. **Docs chat cost and abuse exposure.** `api/assistant.js` answers any question, not only docs questions, and its rate limit (15 requests a minute per visitor) resets whenever the server function restarts. Usage is billed to your Google account.
 
 ### Gaps for a startup site
 
-15. **No analytics** in the code (no Google Analytics, Plausible, PostHog, or Vercel Analytics script). You cannot currently see visitor numbers unless something is enabled in the Vercel dashboard, which I cannot see from here.
-16. **No privacy policy, terms, or cookie page**, and no links to them in the footer. The docs chat sends visitor questions to Google, and fonts load from Google's servers, which is usually disclosed.
-17. **No custom "page not found" (404) page.**
-18. **No email capture** (newsletter or waitlist) and no pricing, team, blog, or changelog pages.
-19. **Favicon is SVG only.** No `.ico` fallback, no Apple home-screen icon, no web manifest. Older browsers and iPhone home screens will show a generic icon.
-20. **One share image for every page.** All pages use the same `social-card.png`.
-21. **SEO basics are otherwise good**: every page has a title, description, canonical address, share-card tags, structured data for Google, a sitemap, and `robots.txt`. Docs pages lack the `theme-color` tag; minor.
-22. **Accessibility: mostly careful** (labels, keyboard support, reduced-motion handling). Things to be aware of: the custom pixel cursor replaces the normal cursor on every element, including the hand pointer over links; hero "Read documentation" opens in a new tab without saying so; the carousel's illustrations and several demo overlays are hidden from screen readers, so that content is visual only; Jersey 25 pixel headings may be harder to read for some visitors.
-23. **No automated checks on GitHub** (no workflow files). Tests exist but only run if someone runs them by hand.
+7. **No analytics** in the code (no Google Analytics, Plausible, PostHog, or Vercel Analytics script). You cannot currently see visitor numbers unless something is enabled in the Vercel dashboard, which I cannot see from here.
+8. **No privacy policy, terms, or cookie page**, and no links to them in the footer. The docs chat sends visitor questions to Google, and fonts load from Google's servers, which is usually disclosed.
+9. **No custom "page not found" (404) page.**
+10. **No email capture** (newsletter or waitlist) and no pricing, team, blog, or changelog pages.
+11. **Favicon is SVG only.** No `.ico` fallback, no Apple home-screen icon, no web manifest. Older browsers and iPhone home screens will show a generic icon.
+12. **One share image for every page.** All pages use the same `social-card.png`.
+13. **SEO basics are otherwise good**: every page has a title, description, canonical address, share-card tags, structured data for Google, a sitemap, and `robots.txt`. Docs pages lack the `theme-color` tag; minor.
+14. **Accessibility: mostly careful** (labels, keyboard support, reduced-motion handling). Things to be aware of: the custom pixel cursor replaces the normal cursor on every element, including the hand pointer over links; hero "Read documentation" opens in a new tab without saying so; the carousel's illustrations and several demo overlays are hidden from screen readers, so that content is visual only; Jersey 25 pixel headings may be harder to read for some visitors.
+15. **No automated checks on GitHub** (no workflow files). Tests exist but only run if someone runs them by hand.
 
 ---
 
@@ -393,11 +383,11 @@ Copy, fill in the quoted parts, and send. Each prompt starts by pointing the age
 
 **1. Change the hero headline or description**
 
-> The website is in `frontend_website/`; ignore `web/`. In `frontend_website/index.html`, in the `<section class="hero">` block (around lines 84–93), change the `<h1 class="hero-title">` text to "NEW HEADLINE" and the two sentences in `<p class="hero-description">` to "SENTENCE ONE" and "SENTENCE TWO". Keep the `<br />` line break sensible for the new wording. Change nothing else. Also tell me whether the page title and description in the `<head>` (lines 7–29) should be updated to match.
+> The website is in `frontend_website/`. In `frontend_website/index.html`, in the `<section class="hero">` block (around lines 76–85), change the `<h1 class="hero-title">` text to "NEW HEADLINE" and the two sentences in `<p class="hero-description">` to "SENTENCE ONE" and "SENTENCE TWO". Keep the `<br />` line break sensible for the new wording. Change nothing else. Also tell me whether the page title and description in the `<head>` (lines 6–28) should be updated to match.
 
 **2. Change a hero button's label or destination**
 
-> In `frontend_website/index.html`, inside `<div class="hero-actions">` (around lines 95–115), change the secondary button's label from "Read documentation" to "NEW LABEL" and its link to "NEW URL". Don't change styling.
+> In `frontend_website/index.html`, inside `<div class="hero-actions">` (around lines 87–107), change the secondary button's label from "Read documentation" to "NEW LABEL" and its link to "NEW URL". Don't change styling.
 
 **3. Add, edit, or remove an FAQ question**
 
@@ -405,7 +395,7 @@ Copy, fill in the quoted parts, and send. Each prompt starts by pointing the age
 
 **4. Change the brand accent colour**
 
-> In `frontend_website/src/theme.css`, in the `[data-theme="paper"]` block only, change the accent blue `#2457d6` to "NEW HEX". Update `--signal`, `--cited`, `--code-fn`, `--code-arg`, and the matching `--signal-rgb`, `--cited-rgb`, and `--stripe-4` RGB values so they stay consistent. Then search `frontend_website/src/` for any hardcoded `#2457d6` or `36 87 214` or `36, 87, 214` outside theme.css and list them for me before changing them. Do not touch the lime or cyanotype themes or `src/docs.css`.
+> In `frontend_website/src/theme.css`, change the accent blue `#2457d6` to "NEW HEX". Update `--signal`, `--cited`, `--code-fn`, `--code-arg`, and the matching `--signal-rgb` and `--cited-rgb` RGB values so they stay consistent. Then search `frontend_website/src/` for any hardcoded `#2457d6` or `36 87 214` or `36, 87, 214` outside theme.css and list them for me before changing them. Do not touch `src/docs.css`.
 
 **5. Edit text on a product or use-case page**
 
@@ -425,11 +415,11 @@ Copy, fill in the quoted parts, and send. Each prompt starts by pointing the age
 
 **9. Edit a homepage carousel slide or demo card**
 
-> In `frontend_website/index.html`, in the use-case carousel (`data-use-case-carousel`, around lines 188–385), change the "Robotics" slide's copy block (`<div class="use-case-copy">`, around lines 208–217): heading to "X", tagline to "Y", and the three bullet points to "A", "B", "C". Leave the illustration (`use-case-scene`) and the link untouched.
+> In `frontend_website/index.html`, in the use-case carousel (`data-use-case-carousel`, around lines 180–377), change the "Robotics" slide's copy block (`<div class="use-case-copy">`, around lines 200–209): heading to "X", tagline to "Y", and the three bullet points to "A", "B", "C". Leave the illustration (`use-case-scene`) and the link untouched.
 
 **10. Change the terminal demo commands**
 
-> The text shown in the homepage terminal demo is not in `index.html`; it is in the `sequences` object inside `initialiseTerminalDemo` in `frontend_website/src/main.js` (around lines 947–995). Change the CLI tab's code to: "PASTE COMMANDS". Keep the same object structure. If you use command names that aren't already highlighted, update `tokenPatterns` just below so the colouring still works. Also update the matching placeholder text in `index.html` (around lines 585 and 627–630) so the two agree.
+> The text shown in the homepage terminal demo is not in `index.html`; it is in the `sequences` object inside `initialiseTerminalDemo` in `frontend_website/src/main.js` (around lines 432–480). Change the CLI tab's code to: "PASTE COMMANDS". Keep the same object structure. If you use command names that aren't already highlighted, update `tokenPatterns` just below so the colouring still works. Also update the matching placeholder text in `index.html` (around lines 577 and 619–622) so the two agree.
 
 **11. Add a new product or use-case page**
 
@@ -437,11 +427,11 @@ Copy, fill in the quoted parts, and send. Each prompt starts by pointing the age
 
 **12. Clean-up (one at a time, each as its own change)**
 
-> In `frontend_website/src/main.js`, the function `initialiseCompilerRail` and its helpers (`graphEntities`, `graphRelations`, `trimBetween`, `buildEntityGraph`, roughly lines 393–906) appear never to be called. Verify that by searching the whole `frontend_website/` folder, then remove the dead code and any imports that become unused. Do not change behaviour. Run `npm run build` and tell me exactly what you removed.
+> In `frontend_website/`, these files appear never to be loaded: `public/video/graph-loop.webm`, `public/frames/scene-1..4.webp`, `assets/logo.png`, `assets/logo.png` (620 KB), `assets/*.zip`, `assets/Angled-Moon--Streamline-Flex-Remix.png`, `assets/linkedin-svgrepo-com.svg`, and `mockups/claude-desktop/`. Verify each by searching the whole `frontend_website/` folder, then delete the ones nothing references. Also uninstall `@google/generative-ai` if nothing imports it. Run `npm test` and `npm run build` and tell me exactly what you removed.
 
 **Habits that make any prompt work better here**
 
-- Start with: "The website is in `frontend_website/`. Ignore `web/`."
+- Start with: "The website is in `frontend_website/`."
 - Say which page, and for product pages say whether you mean the header (settings file) or the body (Markdown).
 - For anything in the nav or footer, say "this is generated by `scripts/site-chrome.mjs`".
 - End with: "Run `npm install` if needed, then `npm test` and `npm run build` in `frontend_website/`, and tell me the result."

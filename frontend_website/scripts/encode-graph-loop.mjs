@@ -24,7 +24,9 @@ import { join, resolve } from "node:path";
 
 const FPS = 24;
 const FRAMES = 288;
-const PAGE_GROUND = "f4f2ed"; // --ground in src/theme.css, data-theme="paper"
+// White, not the page colour: the page multiplies the video onto its ground
+// (src/graph-loop/graph-loop.css), so white is what disappears.
+const VIDEO_BACKGROUND = "ffffff";
 const MAX_CRF = 34;
 const MIN_SEAM_PSNR = 32; // dB between the last and first frame, so the loop never jumps
 
@@ -70,7 +72,7 @@ function ffmpeg(args, { capture = false } = {}) {
 function flattenedInput(cut) {
   const [width, height] = cut.size;
   return [
-    "-f", "lavfi", "-i", `color=c=0x${PAGE_GROUND}:s=${width}x${height}:r=${FPS}`,
+    "-f", "lavfi", "-i", `color=c=0x${VIDEO_BACKGROUND}:s=${width}x${height}:r=${FPS}`,
     "-framerate", String(FPS), "-i", join(cut.dir, "%04d.png"),
   ];
 }
