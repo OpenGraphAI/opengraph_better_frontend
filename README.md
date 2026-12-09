@@ -1,6 +1,6 @@
 # OpenGraph AI website
 
-The marketing site and documentation for [OpenGraph AI](https://opengraphai.io), the open-source context layer that turns images, text, and tables into knowledge graphs that AI agents can query over MCP or a CLI.
+The official website and documentation for [OpenGraph AI](https://opengraphai.io), the open-source context layer that turns images, text, and tables into knowledge graphs that AI agents can query over MCP or a CLI.
 
 Live site: **https://opengraphai.io**
 
