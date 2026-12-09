@@ -53,7 +53,7 @@
 .page-row-copy h2 {
   margin: 0 0 14px;
   color: var(--ground-ink);
-  font-family: "Inter Tight", var(--sans);
+  font-family: var(--display);
   font-size: clamp(27px, 3vw, 36px);
   font-weight: 400;
   line-height: 1.06;
@@ -199,7 +199,7 @@
   padding: 8px;
   border: 1px solid rgb(var(--paper-ink-rgb) / 0.1);
   border-radius: 9px;
-  background: linear-gradient(135deg, rgb(var(--paper-ink-rgb) / 0.03), rgb(var(--paper-ink-rgb) / 0.09));
+  background: rgb(var(--paper-ink-rgb) / 0.06);
   color: rgb(var(--paper-ink-rgb) / 0.6);
   font-family: var(--mono);
   font-size: 11px;

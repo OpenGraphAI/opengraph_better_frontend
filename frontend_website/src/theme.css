@@ -14,6 +14,8 @@
 :root,
 [data-theme="lime"] {
   --ground: #a2f649;
+  --hero-ink-from: #000000;
+  --hero-ink-to: #666666;
   --ground-ink: #000;
   --ground-ink-rgb: 0 0 0;
   --ground-veil-rgb: 162 246 73;
@@ -21,11 +23,6 @@
 
   --wash-hi-rgb: 235 255 205;
   --wash-lo-rgb: 56 126 0;
-
-  --stripe-1: 223 255 187;
-  --stripe-2: 72 151 0;
-  --stripe-3: 219 255 180;
-  --stripe-4: 38 108 0;
 
   --paper: #cfffa2;
   --paper-active: #e5ffc8;
@@ -69,35 +66,32 @@
   --code-arg-dark: #d7f2b4;
 }
 
-/* Warm paper ground. The neutral canvas keeps the existing instrument-like
+/* Neutral #f7f7f7 ground. The neutral canvas keeps the existing instrument-like
    layout intact while orange marks active relationships and blue remains
    reserved for sources and citations. */
 [data-theme="paper"] {
-  --ground: #f4f2ed;
+  --ground: #f7f7f7;
+  --hero-ink-from: #000000;
+  --hero-ink-to: #666666;
   --ground-ink: #111317;
   --ground-ink-rgb: 17 19 23;
-  --ground-veil-rgb: 244 242 237;
+  --ground-veil-rgb: 247 247 247;
   --ground-glass-rgb: 255 255 255;
 
   --wash-hi-rgb: 255 255 255;
   --wash-lo-rgb: 203 194 178;
 
-  --stripe-1: 255 255 255;
-  --stripe-2: 205 196 180;
-  --stripe-3: 220 230 255;
-  --stripe-4: 36 87 214;
-
-  --paper: #fffaf1;
+  --paper: #ffffff;
   --paper-active: #ffffff;
   --paper-ink: #111317;
   --paper-ink-rgb: 17 19 23;
   --paper-ink-dim: #716d65;
   --paper-ink-strong: #252932;
 
-  --panel: #111317;
-  --panel-deep: #0b0d10;
-  --panel-edge: #050608;
-  --console: #090b0e;
+  --panel: #181818;
+  --panel-deep: #000000;
+  --panel-edge: #000000;
+  --console: #000000;
   --panel-ink: #f5f3ee;
   --panel-ink-rgb: 245 243 238;
   --panel-ink-bright: #ffffff;
@@ -115,7 +109,7 @@
   --cited-ink: #c9d7ff;
 
   --structure-rgb: 104 119 160;
-  --shadow-rgb: 60 52 40;
+  --shadow-rgb: 24 24 24;
 
   --code-obj: #716d65;
   --code-fn: #2457d6;
@@ -133,6 +127,8 @@
    and frees the warm half of the wheel for active relationships. */
 [data-theme="cyanotype"] {
   --ground: #1430c4;
+  --hero-ink-from: #ffffff;
+  --hero-ink-to: #9b9b9b;
   --ground-ink: #f2efe6;
   --ground-ink-rgb: 242 239 230;
   --ground-veil-rgb: 20 48 196;
@@ -140,11 +136,6 @@
 
   --wash-hi-rgb: 150 185 255;
   --wash-lo-rgb: 4 12 70;
-
-  --stripe-1: 126 162 255;
-  --stripe-2: 6 18 88;
-  --stripe-3: 142 180 255;
-  --stripe-4: 4 14 74;
 
   --paper: #f2efe6;
   --paper-active: #fffdf7;

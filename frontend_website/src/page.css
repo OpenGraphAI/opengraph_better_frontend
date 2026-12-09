@@ -87,7 +87,11 @@
   max-width: 17ch;
   margin: 0;
   color: var(--ground-ink);
-  font-family: "Inter Tight", var(--sans);
+  background-image: linear-gradient(90deg, var(--hero-ink-from), var(--hero-ink-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-family: var(--display);
   font-size: clamp(40px, 5.6vw, 76px);
   font-weight: 400;
   line-height: 0.98;
@@ -600,7 +604,7 @@
 }
 
 .page-prose .hljs-comment,
-.page-prose .hljs-quote { color: rgb(var(--panel-ink-rgb) / 0.5); font-style: italic; }
+.page-prose .hljs-quote { color: rgb(var(--panel-ink-rgb) / 0.5); }
 .page-prose .hljs-keyword,
 .page-prose .hljs-literal,
 .page-prose .hljs-built_in { color: #c9a7e8; }
