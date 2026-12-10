@@ -4,6 +4,8 @@
    Roles:
      --ground   page canvas
      --paper    light card surface
+     --stage    grey surface the hero sits on
+     --accent   brand yellow (wordmark, hero link)
      --panel    dark instrument surface (graph workbench, console)
      --signal   active relationship / primary accent
      --cited    evidence and citation path */
@@ -17,6 +19,14 @@
   --ground-ink-rgb: 17 19 23;
   --ground-veil-rgb: 247 247 247;
   --ground-glass-rgb: 255 255 255;
+
+  /* Header and hero: soft grey stage, near-black ink, one yellow accent. */
+  --stage: #e5e6e8;
+  --ink-strong: #111111;
+  --ink-strong-rgb: 17 17 17;
+  --ink-soft: #52525b;
+  --accent: #ffc700;
+  --accent-ink: #111111;
 
   --paper: #ffffff;
   --paper-active: #ffffff;
