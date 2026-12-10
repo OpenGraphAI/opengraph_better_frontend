@@ -900,6 +900,8 @@ search.addEventListener("keydown", (event) => {
   }
 });
 searchResults.addEventListener("click", closeSearch);
+// The site header's search button links here with ?search to start in the search box.
+if (new URLSearchParams(window.location.search).has("search")) search.focus();
 
 document.addEventListener("click", (event) => {
   if (!event.target.closest(".docs-search-wrap")) closeSearch();

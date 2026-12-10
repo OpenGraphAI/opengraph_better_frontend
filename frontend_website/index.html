@@ -65,48 +65,52 @@
     <!-- site-header home -->
 
     <main class="site-main">
-    <section class="hero" id="home">
-      <div class="pixel-grid" aria-hidden="true"></div>
-      <canvas
-        class="graph-background"
-        id="graph-background"
-        aria-hidden="true"
-      ></canvas>
-
-      <section class="hero-content" aria-labelledby="hero-title">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-shell">
         <h1 id="hero-title" class="hero-title">
-          Context graphs for agents<br />
-          that need to reason.
+          Perceptual Memory Layer For Physical
+          <span class="hero-title-end">AI
+            <a
+              class="hero-title-link"
+              href="https://github.com/OpenGraphAI/opengraph-ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="OpenGraph AI on GitHub"
+              title="OpenGraph AI on GitHub"
+            ><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z" /></svg></a>
+          </span>
         </h1>
 
-        <p class="hero-description">
-          <span>Turns multimodal data into queryable knowledge graphs.</span>
-          <span>Agents can traverse relationships, reason across sources, and cite the evidence.</span>
-        </p>
+        <div class="hero-stage">
+          <canvas class="hero-earth" data-hero-earth aria-hidden="true"></canvas>
 
-        <div class="hero-actions" aria-label="OpenGraph AI actions">
-          <a
-            class="hero-button hero-button-primary"
-            href="https://opengraphai.github.io/opengraph-samples-robot-scene-memory/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span class="terminal-mark" aria-hidden="true">&gt;_</span>
-            <span>Try the playground</span>
-            <span class="external-mark" aria-hidden="true">↗</span>
-          </a>
-          <a
-            class="hero-button hero-button-secondary"
-            href="/docs/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span>Read documentation</span>
-            <span class="external-mark" aria-hidden="true">↗</span>
-          </a>
+          <div class="hero-card">
+            <p class="hero-lead">OpenGraph gives AI a persistent memory of the physical world.</p>
+            <p class="hero-sub">Perceive once. Remember always. Trace every answer.</p>
+
+            <div class="hero-actions">
+              <a
+                class="hero-button hero-button-primary"
+                href="https://opengraphai.github.io/opengraph-samples-robot-scene-memory/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Try the playground
+                <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z" /></svg>
+              </a>
+              <a
+                class="hero-button hero-button-secondary"
+                href="/docs/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Read documentation
+                <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z" /></svg>
+              </a>
+            </div>
+          </div>
         </div>
-      </section>
-
+      </div>
     </section>
 
     <section class="compiler-section" id="how-it-works" aria-labelledby="compiler-title">

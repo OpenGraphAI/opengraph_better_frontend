@@ -7,6 +7,7 @@ import "./bento-demos.css";
 import "./bento-scenes.css";
 import { initialiseMorphicNavbar } from "./site-nav.js";
 import { initialiseFooterPixels } from "./footer-pixels.js";
+import { initialiseHeroEarth } from "./hero-earth/index.js";
 import { initialiseAboutGraph } from "./about-graph/index.js";
 import { initialiseConfidenceThreshold, initialiseEvidenceTrace, initialiseProvenanceInspector, initialiseShots } from "./bento.js";
 
@@ -17,15 +18,6 @@ const lenis = new Lenis({
   wheelMultiplier: 0.95,
   touchMultiplier: 1.0,
 });
-
-// Colours live in theme.css so a palette flip is one data-theme attribute.
-// Canvas and inline SVG fills can't read var(), so resolve the token once here.
-function themeToken(name, fallback) {
-  const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  return value || fallback;
-}
-
-const groundInkRgb = () => themeToken("--ground-ink-rgb", "0 0 0").replace(/\s+/g, ", ");
 
 const SCROLL_DRIFT_TOLERANCE_PX = 6;
 
@@ -58,64 +50,6 @@ function smoothScrollToElement(target, options = {}) {
   });
 }
 
-function initialiseScrollParallax() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)").matches) return;
-  const layers = [];
-  const register = (selector, speed, maxTravel = 30) => {
-    document.querySelectorAll(selector).forEach((element, index) => {
-      layers.push({
-        element,
-        speed: Array.isArray(speed) ? speed[index % speed.length] : speed,
-        maxTravel,
-      });
-      element.classList.add("is-parallax-layer");
-    });
-  };
-
-  // Keep parallax exclusively on the depth canvas to avoid layout jitter on text/headers
-  register(".graph-background", 0.08, 48);
-  if (!layers.length) return;
-
-  let cachedLayers = [];
-  const measure = () => {
-    const scrollY = lenis.scroll || window.scrollY;
-    cachedLayers = layers.map((layer) => {
-      const rect = layer.element.getBoundingClientRect();
-      return {
-        ...layer,
-        top: rect.top + scrollY,
-        height: rect.height,
-      };
-    });
-  };
-
-  const clamp = (value, max) => Math.min(Math.max(value, -max), max);
-  const update = (scrollVal) => {
-    const scroll = typeof scrollVal === "number" ? scrollVal : (lenis.scroll || window.scrollY);
-    const viewportCenter = window.innerHeight / 2;
-
-    cachedLayers.forEach((layer) => {
-      const layerTopOnScreen = layer.top - scroll;
-      if (layerTopOnScreen + layer.height < -120 || layerTopOnScreen > window.innerHeight + 120) return;
-      const layerCenter = layerTopOnScreen + layer.height / 2;
-      const offset = clamp(-(layerCenter - viewportCenter) * layer.speed, layer.maxTravel);
-      layer.element.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
-    });
-  };
-
-  measure();
-  update();
-
-  lenis.on("scroll", ({ scroll }) => {
-    update(scroll);
-  });
-
-  window.addEventListener("resize", () => {
-    measure();
-    update();
-  }, { passive: true });
-}
-
 function initialiseToTopButton() {
   const button = document.querySelector("[data-to-top]");
   const hero = document.querySelector("#home");
@@ -144,224 +78,6 @@ function initialiseToTopButton() {
   });
 
   updateVisibility();
-}
-
-function initialiseGraphBackground() {
-  const canvas = document.querySelector("#graph-background");
-  const context = canvas?.getContext("2d");
-  if (!canvas || !context) return;
-  const staticCanvas = document.createElement("canvas");
-  const staticContext = staticCanvas.getContext("2d");
-  if (!staticContext) return;
-  const hero = canvas.closest(".hero");
-  if (!hero) return;
-  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let width = 0;
-  let height = 0;
-  let dpr = 1;
-  let staticParticles = [];
-  let movingParticles = [];
-  let frame = 0;
-  let visible = true;
-  let lastDraw = -Infinity;
-  let ink = groundInkRgb();
-  let signal = themeToken("--signal-rgb", "36 87 214").replace(/\s+/g, ", ");
-  const frameInterval = 1000 / 24;
-  const cursor = {
-    x: -1000,
-    y: -1000,
-    targetX: -1000,
-    targetY: -1000,
-    velocityX: 0,
-    velocityY: 0,
-    strength: 0,
-    active: false,
-  };
-
-  function buildSheet() {
-    staticParticles = [];
-    movingParticles = [];
-    const spacing = Math.max(18, Math.sqrt(width * height / 3400));
-    const columns = Math.ceil(width / spacing) + 2;
-    const rows = Math.ceil(height / spacing) + 2;
-
-    for (let row = -1; row < rows; row += 1) {
-      for (let column = -1; column < columns; column += 1) {
-        const seed = ((column * 73856093) ^ (row * 19349663)) >>> 0;
-        const random = (seed % 1000) / 1000;
-        const particle = {
-          x: column * spacing + (random - 0.5) * 4,
-          y: row * spacing + (((seed >> 8) % 1000) / 1000 - 0.5) * 4,
-          phase: random * Math.PI * 2,
-          size: 1.05 + ((seed >> 5) % 9) * 0.11,
-          accent: seed % 31 === 0,
-          bright: seed % 97 === 0,
-        };
-        if (seed % 3 === 0 || particle.accent || particle.bright) movingParticles.push(particle);
-        else staticParticles.push(particle);
-      }
-    }
-  }
-
-  const particleBuckets = Array.from({ length: 16 }, () => []);
-  const bucketColors = Array.from({ length: 16 }, () => "");
-
-  function updateBucketColors() {
-    for (let index = 0; index < 16; index += 1) {
-      bucketColors[index] = `rgba(${index < 8 ? ink : signal}, ${(index % 8 + 1) / 8})`;
-    }
-  }
-
-  function paintParticles(target, collection, time, interact = false) {
-    for (let index = 0; index < 16; index += 1) {
-      particleBuckets[index].length = 0;
-    }
-    const influenceRadius = Math.min(240, Math.max(155, width * 0.16));
-    const speed = Math.hypot(cursor.velocityX, cursor.velocityY);
-    const swirl = Math.max(-34, Math.min(34, (cursor.velocityX - cursor.velocityY) * 1.4));
-
-    for (let i = 0; i < collection.length; i += 1) {
-      const particle = collection[i];
-      const broadWave = Math.sin(particle.x * 0.011 + time * 1.7 + particle.phase * 0.16);
-      const crossWave = Math.sin((particle.x + particle.y) * 0.007 - time * 1.25 + particle.phase);
-      const ribbon = (1 - Math.abs(Math.sin(particle.x * 0.008 + particle.y * 0.004 - time))) ** 3;
-      let x = particle.x + Math.sin(particle.y * 0.012 - time + particle.phase * 0.1) * 9 + crossWave * 3;
-      let y = particle.y + broadWave * 21 + crossWave * 7;
-      let energy = Math.min(1, (broadWave + 1) * 0.32 + ribbon * 0.7);
-
-      if (interact) {
-        const deltaX = x - cursor.x;
-        const deltaY = y - cursor.y;
-        const distanceSquared = deltaX * deltaX + deltaY * deltaY;
-        if (distanceSquared < influenceRadius * influenceRadius) {
-          const distance = Math.sqrt(distanceSquared);
-          const force = (1 - distance / influenceRadius) ** 1.55 * cursor.strength;
-          const angle = Math.atan2(deltaY, deltaX);
-          const ripple = Math.sin(distance * 0.082 - time * 11) * force;
-          x += Math.cos(angle) * force * 62 - Math.sin(angle) * force * swirl + cursor.velocityX * force * 0.8;
-          y += Math.sin(angle) * force * 62 + Math.cos(angle) * force * swirl + cursor.velocityY * force * 0.8 + ripple * 24;
-          energy = Math.min(1, energy + force * (2.1 + speed * 0.035));
-        }
-      }
-
-      const alpha = particle.accent ? 0.44 + energy * 0.52 : particle.bright ? 0.58 : 0.12 + energy * 0.27;
-      const bucket = Math.max(0, Math.min(7, Math.round(alpha * 8) - 1));
-      const radius = particle.accent
-        ? particle.size * 0.95
-        : particle.size * (0.45 + energy * 0.18);
-      const bucketIndex = bucket + (particle.accent ? 8 : 0);
-      particleBuckets[bucketIndex].push(x, y, radius);
-    }
-
-    for (let index = 0; index < 16; index += 1) {
-      const bucketData = particleBuckets[index];
-      if (bucketData.length === 0) continue;
-      target.fillStyle = bucketColors[index];
-      target.beginPath();
-      for (let j = 0; j < bucketData.length; j += 3) {
-        const px = bucketData[j];
-        const py = bucketData[j + 1];
-        const pr = bucketData[j + 2];
-        target.moveTo(px + pr, py);
-        target.arc(px, py, pr, 0, Math.PI * 2);
-      }
-      target.fill();
-    }
-  }
-
-  function resize() {
-    const bounds = canvas.getBoundingClientRect();
-    dpr = Math.min(window.devicePixelRatio || 1, 1.25);
-    width = bounds.width;
-    height = bounds.height;
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-    staticCanvas.width = canvas.width;
-    staticCanvas.height = canvas.height;
-    buildSheet();
-    ink = groundInkRgb();
-    signal = themeToken("--signal-rgb", "36 87 214").replace(/\s+/g, ", ");
-    updateBucketColors();
-    staticContext.setTransform(dpr, 0, 0, dpr, 0, 0);
-    staticContext.clearRect(0, 0, width, height);
-    paintParticles(staticContext, staticParticles, 0);
-    lastDraw = -Infinity;
-    if (motion.matches) draw(0);
-  }
-
-  function draw(timestamp) {
-    frame = 0;
-    if (!motion.matches && visible && !document.hidden) frame = requestAnimationFrame(draw);
-    if (lenis.isScrolling) return;
-    if (timestamp - lastDraw < frameInterval - 1) return;
-    lastDraw = timestamp;
-    const time = timestamp * 0.00034;
-    cursor.x += (cursor.targetX - cursor.x) * 0.22;
-    cursor.y += (cursor.targetY - cursor.y) * 0.22;
-    cursor.velocityX *= 0.88;
-    cursor.velocityY *= 0.88;
-    cursor.strength += ((cursor.active ? 0.68 : 0) - cursor.strength) * 0.1;
-
-    context.setTransform(dpr, 0, 0, dpr, 0, 0);
-    context.clearRect(0, 0, width, height);
-    context.drawImage(staticCanvas, 0, 0, width, height);
-
-    if (cursor.active && cursor.strength > 0.02) {
-      const glowRadius = Math.min(260, Math.max(170, width * 0.16));
-      const glow = context.createRadialGradient(cursor.x, cursor.y, 0, cursor.x, cursor.y, glowRadius);
-      glow.addColorStop(0, `rgba(${signal}, ${0.075 * cursor.strength})`);
-      glow.addColorStop(0.42, `rgba(${signal}, ${0.026 * cursor.strength})`);
-      glow.addColorStop(1, `rgba(${signal}, 0)`);
-      context.fillStyle = glow;
-      context.fillRect(cursor.x - glowRadius, cursor.y - glowRadius, glowRadius * 2, glowRadius * 2);
-    }
-
-    const interact = !motion.matches && cursor.strength > 0.01;
-    paintParticles(context, movingParticles, time, interact);
-  }
-
-  hero.addEventListener("pointermove", (event) => {
-    const bounds = canvas.getBoundingClientRect();
-    const nextX = event.clientX - bounds.left;
-    const nextY = event.clientY - bounds.top;
-    cursor.velocityX = cursor.active ? nextX - cursor.targetX : 0;
-    cursor.velocityY = cursor.active ? nextY - cursor.targetY : 0;
-    cursor.targetX = nextX;
-    cursor.targetY = nextY;
-    if (!cursor.active) {
-      cursor.x = nextX;
-      cursor.y = nextY;
-    }
-    cursor.active = true;
-    cursor.strength = Math.min(1, 0.68 + Math.hypot(cursor.velocityX, cursor.velocityY) * 0.025);
-  }, { passive: true });
-
-  hero.addEventListener("pointerleave", () => {
-    cursor.active = false;
-    cursor.targetX = -1000;
-    cursor.targetY = -1000;
-  }, { passive: true });
-
-  const sync = () => {
-    cancelAnimationFrame(frame);
-    frame = 0;
-    lastDraw = -Infinity;
-    hero.classList.toggle("is-animation-paused", !visible || document.hidden || motion.matches);
-    if (visible && !document.hidden) {
-      if (motion.matches) draw(0);
-      else frame = requestAnimationFrame(draw);
-    }
-  };
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    sync();
-  }, { threshold: 0.01 }).observe(hero);
-  document.addEventListener("visibilitychange", sync);
-  motion.addEventListener("change", sync);
-
-  resize();
-  new ResizeObserver(resize).observe(canvas);
-  sync();
 }
 
 function initialiseOffscreenMotion() {
@@ -759,9 +475,8 @@ function initialiseContactForm() {
 initialiseContactForm();
 initialiseMorphicNavbar({ scrollToTarget: smoothScrollToElement });
 initialiseOffscreenMotion();
-initialiseScrollParallax();
 initialiseToTopButton();
-initialiseGraphBackground();
+initialiseHeroEarth();
 initialiseLazyDemos();
 initialiseUseCaseCarousel();
 initialiseShots();

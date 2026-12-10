@@ -3,6 +3,8 @@ node_modules
 dist
 build
 .tools/
+docs/
+WEBSITE_ARCHICTECTURE.md
 .agents/
 skills-lock.json
 upstream-frontend-website/

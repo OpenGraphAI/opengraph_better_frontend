@@ -1,0 +1,10 @@
+{
+  "enabledPlugins": {
+    "design@anthropic-plugin-directory": true,
+    "remotion@anthropic-plugin-directory": true,
+    "adobe@anthropic-plugin-directory": true,
+    "image-generation@anthropic-plugin-directory": true,
+    "design-skills@anthropic-plugin-directory": true,
+    "website-design@anthropic-plugin-directory": true
+  }
+}
