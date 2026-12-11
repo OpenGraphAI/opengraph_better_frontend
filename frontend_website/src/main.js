@@ -80,6 +80,19 @@ function initialiseToTopButton() {
   updateVisibility();
 }
 
+// Sweeps the marker under each device name once the card is mostly on screen.
+function initialiseMachinesHighlight() {
+  const card = document.querySelector("[data-machines]");
+  if (!card || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  card.classList.add("is-armed");
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    card.classList.remove("is-armed");
+    observer.disconnect();
+  }, { threshold: 0.5 });
+  observer.observe(card);
+}
+
 function initialiseOffscreenMotion() {
   const regions = document.querySelectorAll("main > section, footer");
   const observer = new IntersectionObserver((entries) => {
@@ -477,6 +490,7 @@ initialiseMorphicNavbar({ scrollToTarget: smoothScrollToElement });
 initialiseOffscreenMotion();
 initialiseToTopButton();
 initialiseHeroEarth();
+initialiseMachinesHighlight();
 initialiseLazyDemos();
 initialiseUseCaseCarousel();
 initialiseShots();
