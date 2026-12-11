@@ -679,106 +679,6 @@ body {
   white-space: nowrap;
 }
 
-.compiler-section {
-  position: relative;
-  isolation: isolate;
-  min-height: 100vh;
-  padding: clamp(94px, 11vw, 168px) clamp(24px, 5vw, 76px);
-  border-top: 1px solid rgba(0, 0, 0, 0.16);
-  background-color: var(--ground);
-}
-
-.compiler-section::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.025) 1px, transparent 1px);
-  background-size: 24px 24px;
-  mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
-}
-
-.compiler-shell {
-  width: min(1480px, 100%);
-  margin: 0 auto;
-}
-
-.compiler-header {
-  margin-bottom: clamp(58px, 8vw, 104px);
-}
-
-.compiler-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
-  gap: clamp(32px, 6vw, 92px);
-  align-items: end;
-}
-
-.compiler-intro h2 {
-  max-width: 680px;
-  margin: 0;
-  font-size: clamp(46px, 5.2vw, 88px);
-  font-weight: 500;
-  line-height: 0.96;
-  letter-spacing: -0.065em;
-  text-wrap: balance;
-}
-
-.compiler-supporting-copy {
-  display: grid;
-  max-width: 620px;
-  gap: 17px;
-  align-self: end;
-}
-
-.compiler-supporting-copy h3 {
-  max-width: 580px;
-  margin: 0;
-  font-size: clamp(23px, 2.2vw, 34px);
-  font-weight: 600;
-  line-height: 1.14;
-  letter-spacing: -0.04em;
-  text-wrap: balance;
-}
-
-.compiler-description {
-  max-width: 600px;
-  margin: 0;
-  color: rgb(var(--ground-ink-rgb) / 0.7);
-  font-size: clamp(15px, 1.2vw, 18px);
-  font-weight: 450;
-  line-height: 1.5;
-  letter-spacing: -0.025em;
-}
-
-/* Graph compiler workbench */
-.compiler-section {
-  color: var(--ground-ink);
-  font-family: var(--sans);
-  background-color: var(--ground);
-}
-
-.compiler-header {
-  margin-bottom: clamp(50px, 6vw, 82px);
-}
-
-.compiler-intro h2 {
-  font-family: var(--display);
-  font-size: clamp(48px, 5vw, 84px);
-  font-weight: 600;
-  line-height: 0.94;
-  letter-spacing: -0.06em;
-}
-
-.compiler-description {
-  color: rgb(var(--ground-ink-rgb) / 0.82);
-  font-weight: 500;
-  line-height: 1.52;
-  letter-spacing: -0.02em;
-}
-
 .tool-call {
   margin: 0 12px 9px;
   padding: 10px 11px 9px;
@@ -1116,11 +1016,6 @@ body {
     letter-spacing: 0.08em;
   }
 
-  .compiler-section {
-    min-height: auto;
-    padding: 94px 20px 72px;
-  }
-
   .benefit-section {
     padding: 88px 20px 108px;
   }
@@ -1167,28 +1062,6 @@ body {
 
   
 
-  .compiler-header,
-  .compiler-intro {
-    grid-template-columns: 1fr;
-  }
-
-  .compiler-header {
-    gap: 34px;
-    margin-bottom: 52px;
-  }
-
-  .compiler-intro {
-    gap: 24px;
-  }
-
-  .compiler-intro h2 {
-    max-width: 500px;
-    font-size: clamp(44px, 13vw, 68px);
-  }
-
-  .compiler-description {
-    font-size: 15px;
-  }
 
   
 
@@ -1224,6 +1097,130 @@ body {
   }
 
   
+}
+
+/* ── Bringing memory to machines ─────────────────────────────────────────
+   Same grey stage as the hero, with centred copy. The four device names
+   carry a Phosphor icon in a black badge (echoing the logo) and a yellow
+   marker stroke that sweeps in, one after another, when the card scrolls in. */
+.machines-section {
+  padding: 96px 0;
+  background: var(--ground);
+}
+
+.machines-card {
+  width: min(1600px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 96px 64px;
+  border-radius: 32px;
+  background: var(--stage);
+  color: var(--ink-strong);
+  text-align: center;
+}
+
+/* Out-ranks the pixel-font rule for section headings further down. */
+.site-main > .machines-section .machines-card h2 {
+  max-width: 1000px;
+  margin: 0 auto;
+  color: var(--ink-strong);
+  font-family: var(--display);
+  font-size: clamp(40px, 6vw, 96px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.machines-lead {
+  max-width: 920px;
+  margin: 48px auto 0;
+  font-size: clamp(20px, 2.2vw, 32px);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+.machines-note {
+  max-width: 640px;
+  margin: 24px auto 0;
+  color: var(--ink-soft);
+  font-size: clamp(16px, 1.4vw, 20px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.machines-device {
+  display: inline;
+  white-space: nowrap;
+}
+
+.machines-device-icon {
+  width: 1.4em;
+  height: 1.4em;
+  display: inline-grid;
+  place-items: center;
+  margin-right: 0.25em;
+  border-radius: 50%;
+  background: var(--ink-strong);
+  color: var(--accent);
+  vertical-align: -0.28em;
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i) * 120ms + 200ms);
+}
+
+.machines-device-icon svg {
+  width: 0.8em;
+  fill: currentColor;
+}
+
+/* A flat yellow band behind the lower part of the word, drawn left to right. */
+.machines-device mark {
+  padding: 0 0.08em;
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat left 88% / 100% 0.5em;
+  color: inherit;
+  font-weight: 600;
+  transition: background-size 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i) * 120ms + 300ms);
+}
+
+/* Only hidden once the script has armed the reveal, so the words stay
+   highlighted without JavaScript. */
+.machines-card.is-armed .machines-device mark {
+  background-size: 0% 0.5em;
+}
+
+.machines-card.is-armed .machines-device-icon {
+  transform: scale(0);
+}
+
+@media (max-width: 860px) {
+  .machines-section {
+    padding: 64px 0;
+  }
+
+  .machines-card {
+    padding: 64px 24px;
+    border-radius: 24px;
+  }
+
+  .machines-lead {
+    margin-top: 32px;
+  }
+}
+
+@media (max-width: 390px) {
+  .machines-card {
+    width: calc(100% - 32px);
+    padding: 48px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .machines-device mark,
+  .machines-device-icon {
+    transition: none;
+  }
 }
 
 /* ── Command workflow ─────────────────────────────────────────────────── */
