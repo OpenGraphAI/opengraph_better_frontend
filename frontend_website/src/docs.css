@@ -19,6 +19,8 @@
   --docs-surface-hover: #313131;
   --docs-text: #f5f5f3;
   --docs-text-soft: #d1d1ce;
+  --docs-heading: var(--docs-text);
+  --docs-body: var(--docs-text-soft);
   --docs-muted: #a4a4a0;
   --docs-faint: #737370;
   --docs-border: #303032;
@@ -57,6 +59,8 @@
   --docs-surface-hover: #ebe8e1;
   --docs-text: #151619;
   --docs-text-soft: #3f4146;
+  --docs-heading: #2b2f36;
+  --docs-body: #5a5f69;
   --docs-muted: #6f6e69;
   --docs-faint: #96938b;
   --docs-border: #ddd9d1;
@@ -431,7 +435,7 @@ svg { width: 1em; height: 1em; }
 
 .docs-page-heading h1 {
   margin: 0;
-  color: var(--docs-text);
+  color: var(--docs-heading);
   font-size: clamp(34px, 3.3vw, 44px);
   font-weight: 700;
   line-height: 1.05;
@@ -474,7 +478,7 @@ svg { width: 1em; height: 1em; }
 
 .markdown-body {
   margin-top: 33px;
-  color: var(--docs-text-soft);
+  color: var(--docs-body);
   font-size: 16px;
   line-height: 1.72;
 }
@@ -484,7 +488,7 @@ svg { width: 1em; height: 1em; }
 .markdown-body h2,
 .markdown-body h3 {
   position: relative;
-  color: var(--docs-text);
+  color: var(--docs-heading);
   text-wrap: balance;
 }
 
@@ -500,7 +504,7 @@ svg { width: 1em; height: 1em; }
 
 .markdown-body > h2:first-child {
   margin: 0 0 16px;
-  color: var(--docs-text);
+  color: var(--docs-heading);
   font-size: 20px;
   font-weight: 600;
   letter-spacing: -0.015em;
