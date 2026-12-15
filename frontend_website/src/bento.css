@@ -85,6 +85,7 @@
 }
 
 .benefit-bento-copy h3 {
+  color: var(--heading-ink);
   margin: 0 0 10px;
   font-family: var(--display);
   font-size: clamp(25px, 2vw, 34px);
@@ -95,7 +96,7 @@
 
 .benefit-bento-copy > span {
   display: block;
-  color: rgb(var(--ground-ink-rgb) / 0.56);
+  color: var(--body-ink);
   font-size: clamp(14px, 1.15vw, 17px);
   line-height: 1.5;
 }
@@ -191,6 +192,7 @@
 .use-case-copy { display: flex; flex: none; flex-direction: column; padding-bottom: 5px; }
 
 .use-case-copy h3 {
+  color: var(--heading-ink);
   margin: 0 0 12px;
   font-family: var(--display);
   font-size: clamp(28px, 2.7vw, 42px);
@@ -202,7 +204,7 @@
 .use-case-copy > p {
   max-width: 440px;
   margin: 0 0 20px;
-  color: rgb(var(--ground-ink-rgb) / 0.68);
+  color: var(--body-ink);
   font-size: 16px;
   line-height: 1.5;
 }

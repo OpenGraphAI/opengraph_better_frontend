@@ -52,7 +52,7 @@
 
 .page-row-copy h2 {
   margin: 0 0 14px;
-  color: var(--ground-ink);
+  color: var(--heading-ink);
   font-family: var(--display);
   font-size: clamp(27px, 3vw, 36px);
   font-weight: 400;
@@ -62,7 +62,7 @@
 
 .page-row-body {
   max-width: 46ch;
-  color: rgb(var(--ground-ink-rgb) / 0.72);
+  color: var(--body-ink);
   font-size: 16.5px;
   line-height: 1.6;
 }

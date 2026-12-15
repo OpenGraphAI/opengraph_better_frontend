@@ -18,6 +18,7 @@ claude-desktop-mockup/
 .claude/skills/
 .claude/worktrees/
 .claude/settings.local.json
+frontend_website/assets/
 
 # Vercel link for deploys run from the repo root
 .vercel/

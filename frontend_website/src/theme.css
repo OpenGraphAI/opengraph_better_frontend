@@ -13,11 +13,15 @@
 :root,
 [data-theme="paper"] {
   --ground: #f7f7f7;
-  --hero-ink-from: #000000;
+  --hero-ink-from: #2b2f36;
   --hero-ink-to: #666666;
   --ground-ink: #111317;
   --ground-ink-rgb: 17 19 23;
   --ground-veil-rgb: 247 247 247;
+
+  /* Type ink: graphite headings, slate body copy. */
+  --heading-ink: #2b2f36;
+  --body-ink: #5a5f69;
   --ground-glass-rgb: 255 255 255;
 
   /* Header and hero: soft grey stage, near-black ink, one yellow accent. */
