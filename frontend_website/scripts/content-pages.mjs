@@ -86,7 +86,7 @@ function renderSpecimen(specimen) {
       </figure>`;
 }
 
-/** The product film for the hero; the build specimen inside shows until it plays. */
+/** The product film for the hero; the build specimen inside shows only if it cannot play. */
 function renderFilm(page) {
   if (!page.film) return renderSpecimen(page.specimen);
   return `<figure class="page-film" data-film="${escapeHtml(page.film.name)}">

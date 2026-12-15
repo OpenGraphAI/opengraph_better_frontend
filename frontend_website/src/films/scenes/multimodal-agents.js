@@ -44,7 +44,6 @@ const DURATION = Math.ceil(timing.answerDone + 2.8);
 export default {
   duration: DURATION,
   end: DURATION - 0.8,
-  poster: DURATION - 1,
   world: WORLD,
   shots: {
     sources: [24, 30, 1152, 680],

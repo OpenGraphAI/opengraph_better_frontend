@@ -22,24 +22,46 @@
   perspective: 1800px;
 }
 
-/* Until the film mounts (and without JavaScript) the build specimen stands in. */
+/* The stage holds the hero from the first paint, so nothing else flashes in
+   while the film loads. The build specimen stands in only if the film fails
+   (and without JavaScript: see the <noscript> style in page.html). */
 .page-film .specimen {
+  display: none;
   max-width: 620px;
   margin: 0 auto;
 }
 
-.page-film.is-live .specimen {
+.page-film.is-failed .specimen {
+  display: block;
+}
+
+.page-film.is-failed .film-stage {
   display: none;
 }
 
-.page-film:not(.is-live) .film-stage {
-  display: none;
+/* A phone in portrait: the film runs edge to edge in a taller frame, so its
+   close-ups come out larger. Full screen (below) is larger still. */
+@media (max-width: 600px) {
+  .page-film {
+    margin-inline: calc(50% - 50vw);
+  }
+
+  .film-stage {
+    aspect-ratio: 4 / 3;
+    border-inline: 0;
+    border-radius: 0;
+  }
 }
 
-.film-toggle {
+.film-controls {
   position: absolute;
   right: 14px;
   bottom: 14px;
+  display: flex;
+  gap: 8px;
+}
+
+.film-toggle {
   padding: 6px 12px;
   border: 1px solid rgb(var(--ground-ink-rgb) / 0.12);
   border-radius: 999px;
@@ -49,16 +71,20 @@
   cursor: pointer;
 }
 
-/* A phone-sized stage is too small to share with the button: it sits below,
+/* A phone-sized stage is too small to share with the buttons: they sit below,
    still at least 24px tall (WCAG 2.2 target size). */
 @media (max-width: 600px) {
-  .film-toggle {
+  .film-controls {
     position: static;
-    display: block;
-    margin: 8px 0 0 auto;
+    justify-content: flex-end;
+    margin: 8px 16px 0;
+  }
+
+  .film-toggle {
     padding: 5px 12px;
   }
 }
+
 .film-toggle:hover {
   background: #fff;
 }
@@ -68,11 +94,29 @@
   outline-offset: 2px;
 }
 
-.page-film.is-loading .film-toggle {
+.page-film.is-loading .film-controls {
   visibility: hidden;
 }
-.page-film:not(.is-live) .film-toggle {
-  display: none;
+
+/* Full screen: the 16:9 stage as large as the screen allows, letterboxed so
+   the scenes keep the framing they were cut for. */
+.page-film:fullscreen {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  background: var(--paper);
+}
+
+.page-film:fullscreen .film-stage {
+  width: min(100vw, 100vh * 16 / 9);
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 0;
+}
+
+.page-film:fullscreen .film-controls {
+  position: fixed;
+  margin: 0;
 }
 
 .film-rig {
@@ -578,12 +622,4 @@
 
 @keyframes film-rot {
   to { transform: rotate(360deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .film-cc-thinking svg,
-  .film-cc-thinking span,
-  .film-cc-spin {
-    animation: none;
-  }
 }

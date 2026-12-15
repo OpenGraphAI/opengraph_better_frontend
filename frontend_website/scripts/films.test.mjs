@@ -3,11 +3,13 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 import { answerWords, askCamera, askTiming, CLAUDE_SHOTS, CLAUDE_SLOT, WORLD } from "../src/films/claude.js";
+import { createFilm } from "../src/films/engine.js";
 import { whenImagesReady } from "../src/films/ready.js";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const SCENES = join(ROOT, "src/films/scenes");
-const STAGE_ASPECT = 16 / 9;
+// films.css: 16:9 everywhere (full screen too), 4:3 on a phone in portrait.
+const STAGE_ASPECTS = [16 / 9, 4 / 3];
 const READ_S = 1;
 const ASK = {
   prompt: "Which frames show the steel bowl in the sink?",
@@ -44,12 +46,12 @@ test("sources light up only once the camera has pulled back to the wide shot", (
 test("the Claude close-up does not show a clipped edge of the 1200px product window", () => {
   const [x, , w, h] = CLAUDE_SHOTS.claude;
   const pads = askCamera(8, ASK, 20).camera.filter(([, shot]) => shot === "claude").map(([, , pad]) => pad);
-  pads.forEach((pad) => {
-    // engine.js cam(): the shot is fitted into the 16:9 stage, then padded.
-    const visibleW = Math.max(w, h * STAGE_ASPECT) / pad;
+  STAGE_ASPECTS.forEach((aspect) => pads.forEach((pad) => {
+    // engine.js cam(): the shot is fitted into the stage, then padded.
+    const visibleW = Math.max(w, h * aspect) / pad;
     const left = x + w / 2 - visibleW / 2;
-    assert.ok(left >= 1215, `close-up starts at world x=${left.toFixed(0)}, inside the product window`);
-  });
+    assert.ok(left >= 1215, `${aspect.toFixed(2)} stage: close-up starts at world x=${left.toFixed(0)}, inside the product window`);
+  }));
   assert.ok(CLAUDE_SLOT.x + CLAUDE_SLOT.w <= WORLD.w, "the panel fits in the world");
   assert.deepEqual(CLAUDE_SHOTS.wide, [0, 0, WORLD.w, WORLD.h]);
 });
@@ -94,4 +96,74 @@ test("no film answer would show a raw backtick", async () => {
       assert.ok(!shown.includes("`"), `${file}: "${shown}" would show a backtick`);
     });
   }
+});
+
+/** Just enough DOM for createFilm: elements that animate, and observers the test drives. */
+function fakeBrowser({ reducedMotion }) {
+  const anims = [];
+  const element = () => ({
+    style: {},
+    className: "",
+    append() {},
+    querySelectorAll: () => [],
+    getBoundingClientRect: () => ({ width: 640, height: 360 }),
+    animate() {
+      const anim = {
+        playState: "running",
+        currentTime: 0,
+        play() { this.playState = "running"; },
+        pause() { this.playState = "paused"; },
+        cancel() { this.playState = "idle"; },
+      };
+      anims.push(anim);
+      return anim;
+    },
+  });
+  let onIntersect = () => {};
+  const saved = { document: globalThis.document, window: globalThis.window, IntersectionObserver: globalThis.IntersectionObserver, ResizeObserver: globalThis.ResizeObserver };
+  Object.assign(globalThis, {
+    document: { createElement: element, hidden: false, addEventListener() {} },
+    window: { matchMedia: (query) => ({ matches: reducedMotion && query.includes("reduce"), addEventListener() {} }) },
+    IntersectionObserver: class { constructor(callback) { onIntersect = callback; } observe() {} },
+    ResizeObserver: class { observe() {} },
+  });
+  return {
+    stage: element(),
+    live: () => anims.filter((anim) => anim.playState !== "idle"),
+    scrollIntoView: () => onIntersect([{ isIntersecting: true }]),
+    restore: () => Object.assign(globalThis, saved),
+  };
+}
+
+const TINY_SCENE = {
+  duration: 4,
+  end: 3,
+  world: { w: 100, h: 100 },
+  shots: { all: [0, 0, 100, 100] },
+  camera: [[0, "all", 1]],
+  build: ({ world, track }) => track(world, [[0, { opacity: 0 }], [1, { opacity: 1 }]]),
+};
+
+for (const reducedMotion of [false, true]) {
+  test(`a film on screen plays${reducedMotion ? " with reduced motion on too" : ""}, until the viewer pauses it`, async (t) => {
+    const browser = fakeBrowser({ reducedMotion });
+    t.after(browser.restore);
+    const film = createFilm(browser.stage, TINY_SCENE);
+    assert.ok(browser.live().every((anim) => anim.playState === "paused"), "plays before it is on screen");
+    browser.scrollIntoView();
+    await film.ready;
+    assert.ok(browser.live().length > 0);
+    assert.ok(browser.live().every((anim) => anim.playState === "running"), "a film on screen is not playing");
+    film.setPaused(true);
+    assert.ok(browser.live().every((anim) => anim.playState === "paused"), "Pause did not stop the film");
+  });
+}
+
+test("while the film loads, its stage holds the hero: the specimen is only for no JavaScript or a failed film", () => {
+  const css = readFileSync(join(ROOT, "src/films/films.css"), "utf8");
+  const template = readFileSync(join(ROOT, "page.html"), "utf8");
+  assert.doesNotMatch(css, /\.page-film:not\(\.is-live\) \.film-stage/, "the stage is hidden until the film mounts, so the specimen flashes first");
+  assert.match(css, /\.page-film \.specimen \{\s*display: none;/, "the specimen shows while the film loads");
+  assert.match(css, /\.page-film\.is-failed \.specimen \{\s*display: block;/, "a film that fails to load must fall back to the specimen");
+  assert.match(template, /<noscript>\s*<style>[^<]*\.page-film \.specimen \{\s*display: block;[^<]*\.page-film \.film-stage \{\s*display: none;[^<]*<\/style>\s*<\/noscript>/, "without JavaScript the specimen must show instead of an empty stage");
 });
