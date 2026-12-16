@@ -29,7 +29,6 @@ const ask = askCamera(ASK_AT, ASK, DURATION);
 export default {
   duration: DURATION,
   end: DURATION - 0.8,
-  poster: DURATION - 1,
   world: WORLD,
   shots: {
     command: [24, 14, 500, 50],

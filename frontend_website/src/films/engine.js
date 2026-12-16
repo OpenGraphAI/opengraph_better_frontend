@@ -1,8 +1,9 @@
 // A product film: one oversized "world" of UI that a virtual camera moves over.
 // Every motion is a Web Animations track on one shared loop, keyed in seconds,
 // so a scene reads like an edit decision list. Off screen or in a background
-// tab the film pauses; with reduced motion it holds on its poster frame.
-// It waits for its photos to decode before playing, for at most a few seconds.
+// tab the film pauses. It plays with reduced motion on too: holding a still
+// frame read as a broken video on phones, and the Pause button stops it
+// (WCAG 2.2.2). It waits for its photos to decode, for at most a few seconds.
 import { whenImagesReady } from "./ready.js";
 
 export const EASE = "cubic-bezier(.65,0,.35,1)";
@@ -14,7 +15,7 @@ const IMAGE_WAIT_MS = 4000;
 
 /**
  * @param {HTMLElement} stage  element the film fills
- * @param {object} scene  { duration, end, poster, world: {w, h}, shots, camera, tilt?, build(ctx) }
+ * @param {object} scene  { duration, end, world: {w, h}, shots, camera, tilt?, build(ctx) }
  */
 export function createFilm(stage, scene) {
   const { duration, end, world: size } = scene;
@@ -86,19 +87,11 @@ export function createFilm(stage, scene) {
   buildCamera();
 
   const all = () => [...anims, ...cameraAnims];
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let visible = false;
   let userPaused = false;
   let imagesReady = false;
 
   function sync() {
-    if (reducedMotion.matches) {
-      all().forEach((anim) => {
-        anim.pause();
-        anim.currentTime = scene.poster * 1000;
-      });
-      return;
-    }
     const run = imagesReady && visible && !document.hidden && !userPaused;
     all().forEach((anim) => (run ? anim.play() : anim.pause()));
   }
@@ -109,7 +102,6 @@ export function createFilm(stage, scene) {
     sync();
   }, { threshold: VISIBLE_SHARE }).observe(stage);
   document.addEventListener("visibilitychange", sync);
-  reducedMotion.addEventListener("change", sync);
   new ResizeObserver(() => {
     buildCamera();
     sync();
