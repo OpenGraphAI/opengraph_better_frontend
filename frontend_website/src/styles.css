@@ -1103,20 +1103,17 @@ body {
 }
 
 /* ── Bringing memory to machines ─────────────────────────────────────────
-   Same grey stage as the hero, with centred copy. The four device names
+   Centred copy straight on the page ground. The four device names
    carry a Phosphor icon in a black badge (echoing the logo) and a yellow
    marker stroke that sweeps in, one after another, when the card scrolls in. */
 .machines-section {
-  padding: 96px 0;
+  padding: 64px 0 32px;
   background: var(--ground);
 }
 
 .machines-card {
   width: min(1600px, calc(100% - 48px));
   margin: 0 auto;
-  padding: 96px 64px;
-  border-radius: 32px;
-  background: var(--stage);
   color: var(--ink-strong);
   text-align: center;
 }
@@ -1200,12 +1197,7 @@ body {
 
 @media (max-width: 860px) {
   .machines-section {
-    padding: 64px 0;
-  }
-
-  .machines-card {
-    padding: 64px 24px;
-    border-radius: 24px;
+    padding: 48px 0 24px;
   }
 
   .machines-lead {
@@ -1216,7 +1208,6 @@ body {
 @media (max-width: 390px) {
   .machines-card {
     width: calc(100% - 32px);
-    padding: 48px 16px;
   }
 }
 
