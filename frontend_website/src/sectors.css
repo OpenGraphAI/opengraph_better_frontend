@@ -1,0 +1,178 @@
+/* ── An open memory schema for the physical world ─────────────────────────
+   Sits inside the use-case bento, right after the agent card. Centred pixel
+   heading over three 8:12 media cards rendered from SECTORS in sectors.js.
+   The three cards split the full bento row evenly; the label and arrow are
+   sized from each card's width, so they scale with the viewport and zoom. */
+.sectors-section {
+  --sectors-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Same gutter as .benefit-bento, so the row lines up with the cards around it. */
+  --sectors-gap: clamp(14px, 1.5vw, 24px);
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding: clamp(64px, 8vw, 96px) 0;
+  color: var(--ground-ink);
+}
+
+/* Size and leading follow .benefit-header h2; the family comes from the shared
+   Jersey 25 rule for section headings. */
+.sectors-section h3 {
+  margin: 0;
+  color: var(--heading-ink);
+  font-size: clamp(48px, 6vw, 96px);
+  line-height: 0.89;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.sectors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sectors-gap);
+  margin: clamp(40px, 4vw, 56px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sector-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 8 / 12;
+  overflow: hidden;
+  border-radius: 24px;
+  color: #fff;
+  background: var(--stage);
+  text-decoration: none;
+  isolation: isolate;
+  container-type: inline-size;
+  transition: transform 500ms var(--sectors-ease);
+}
+
+.sector-card:focus-visible {
+  outline: 2px solid var(--ink-strong);
+  outline-offset: 4px;
+}
+
+.sector-card-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms var(--sectors-ease);
+}
+
+/* Legibility scrim behind the label and arrow, not a decorative fill. */
+.sector-card::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.65), rgb(0 0 0 / 0.15) 30%, transparent 50%);
+  content: "";
+  pointer-events: none;
+}
+
+/* Inner sizes track the card's own width (cqi), clamped to the type scale. */
+.sector-card-bar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(16px, 7cqi, 32px);
+}
+
+.sector-card-label {
+  min-width: 0;
+  font-size: clamp(18px, 6.5cqi, 30px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.sector-card-arrow {
+  display: grid;
+  flex: none;
+  width: clamp(32px, 10cqi, 48px);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 0.75);
+  border-radius: 999px;
+  transition:
+    transform 500ms var(--sectors-ease),
+    background-color 300ms var(--sectors-ease),
+    color 300ms var(--sectors-ease);
+}
+
+.sector-card-arrow svg {
+  width: 50%;
+  height: 50%;
+  fill: currentColor;
+}
+
+@media (hover: hover) {
+  .sector-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .sector-card:hover .sector-card-media {
+    transform: scale(1.03);
+  }
+
+  .sector-card:hover .sector-card-arrow {
+    color: var(--ink-strong);
+    background: #fff;
+    transform: translateX(4px);
+  }
+}
+
+.sector-card:active {
+  transform: scale(0.98);
+}
+
+/* Scroll reveal: sectors.js adds .is-armed, then removes it on first view. */
+.sectors-section :is(h3, .sectors-grid > li) {
+  transition:
+    opacity 700ms var(--sectors-ease),
+    transform 700ms var(--sectors-ease);
+}
+
+.sectors-section .sectors-grid > li:nth-child(2) { transition-delay: 80ms; }
+.sectors-section .sectors-grid > li:nth-child(3) { transition-delay: 160ms; }
+
+.sectors-section.is-armed :is(h3, .sectors-grid > li) {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+/* Narrow screens: three tall cards would stack into a very long column, so
+   they become a swipeable row. Each card keeps 8:12 and scales with width. */
+@media (max-width: 860px) {
+  .sectors-grid {
+    grid-template-columns: none;
+    grid-auto-columns: 64vw;
+    grid-auto-flow: column;
+    width: auto;
+    margin-inline: -20px;
+    padding: 8px 20px 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: 20px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .sectors-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sectors-grid > li {
+    scroll-snap-align: start;
+  }
+
+  .sector-card {
+    border-radius: 16px;
+  }
+}
