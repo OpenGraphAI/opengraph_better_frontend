@@ -5,6 +5,7 @@ import json from "highlight.js/lib/languages/json";
 import markdown from "highlight.js/lib/languages/markdown";
 import plaintext from "highlight.js/lib/languages/plaintext";
 import { renderIcons } from "./icons.js";
+import "./tailwind.css";
 import "./docs.css";
 import { docsPages, docsSchema, siteUrl } from "./site-metadata.js";
 

@@ -53,7 +53,7 @@
 .page-row-copy h2 {
   margin: 0 0 14px;
   color: var(--heading-ink);
-  font-family: var(--display);
+  font-family: var(--heading-font);
   font-size: clamp(27px, 3vw, 36px);
   font-weight: 400;
   line-height: 1.06;
@@ -421,7 +421,7 @@
   border-left: 2px solid var(--ground-ink);
   border-radius: 0;
   background: none;
-  color: rgb(var(--ground-ink-rgb) / 0.78);
+  color: var(--body-ink);
   font-size: 16px;
   line-height: 1.55;
 }
@@ -448,7 +448,7 @@
   gap: 4px 32px;
   padding: 14px 0;
   border-top: 1px solid rgb(var(--ground-ink-rgb) / 0.1);
-  color: rgb(var(--ground-ink-rgb) / 0.68);
+  color: var(--body-ink);
   font-size: 15px;
   line-height: 1.55;
 }
@@ -480,6 +480,7 @@
 
 .page-good-to-know > p {
   margin: 20px 0 0;
+  color: var(--body-ink);
   font-size: 15px;
 }
 

@@ -13,13 +13,16 @@
   color: var(--ground-ink);
 }
 
-/* Size and leading follow .benefit-header h2; the family comes from the shared
-   Jersey 25 rule for section headings. */
+/* Size, weight and tracking follow .benefit-header h2; leading matches the
+   other multi-line section headings (.command-header h2). */
 .sectors-section h3 {
   margin: 0;
   color: var(--heading-ink);
+  font-family: var(--heading-font);
   font-size: clamp(48px, 6vw, 96px);
-  line-height: 0.89;
+  font-weight: 600;
+  letter-spacing: -0.07em;
+  line-height: 0.94;
   text-align: center;
   text-wrap: balance;
 }
@@ -39,7 +42,7 @@
   aspect-ratio: 8 / 12;
   overflow: hidden;
   border-radius: 24px;
-  color: #fff;
+  color: var(--white);
   background: var(--stage);
   text-decoration: none;
   isolation: isolate;
@@ -123,7 +126,7 @@
 
   .sector-card:hover .sector-card-arrow {
     color: var(--ink-strong);
-    background: #fff;
+    background: var(--white);
     transform: translateX(4px);
   }
 }

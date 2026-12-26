@@ -10,7 +10,6 @@
   --sans: "Geist", ui-sans-serif, system-ui, sans-serif;
   --display: var(--sans);
   --mono: "Geist Mono", ui-monospace, monospace;
-  --hero-font: "Google Sans", var(--sans);
 }
 
 * {
@@ -427,7 +426,7 @@ body {
 .hero-title {
   margin: 0;
   color: var(--heading-ink);
-  font-family: var(--hero-font);
+  font-family: var(--heading-font);
   font-size: clamp(40px, 6vw, 96px);
   font-weight: 700;
   line-height: 1;
@@ -524,7 +523,7 @@ body {
 
 .hero-lead {
   color: var(--heading-ink);
-  font-family: var(--hero-font);
+  font-family: var(--heading-font);
   font-size: clamp(24px, 2.6vw, 40px);
   font-weight: 500;
   line-height: 1.15;
@@ -755,11 +754,24 @@ body {
 .benefit-header h2 {
   color: var(--heading-ink);
   margin: 0;
-  font-family: var(--display);
+  font-family: var(--heading-font);
   font-size: clamp(52px, 6vw, 96px);
   font-weight: 600;
   line-height: 0.89;
   letter-spacing: -0.07em;
+}
+
+/* Sub-heading under "Open Standard.". Styled like .hero-sub, the hero's
+   sub-heading, so the two read as the same role. */
+.benefit-header h3 {
+  margin: 0;
+  padding-top: 12px;
+  color: var(--body-ink);
+  font-family: var(--sans);
+  font-size: clamp(18px, 1.5vw, 24px);
+  font-weight: 400;
+  line-height: 1.4;
+  text-wrap: pretty;
 }
 
 .benefit-header > p {
@@ -838,7 +850,7 @@ body {
   z-index: 1;
   margin: 18px 0 6px;
   color: var(--heading-ink);
-  font-family: var(--display);
+  font-family: var(--heading-font);
   font-size: clamp(24px, 2vw, 32px);
   font-weight: 600;
   line-height: 1;
@@ -1123,7 +1135,7 @@ body {
   max-width: 1000px;
   margin: 0 auto;
   color: var(--heading-ink);
-  font-family: var(--display);
+  font-family: var(--heading-font);
   font-size: clamp(40px, 6vw, 96px);
   font-weight: 700;
   line-height: 1;
@@ -1245,7 +1257,7 @@ body {
     linear-gradient(90deg, rgb(var(--ground-ink-rgb) / 0.025) 1px, transparent 1px);
   background-size: 28px 28px;
   content: "";
-  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, var(--black) 12%, var(--black) 88%, transparent);
 }
 
 .command-shell {
@@ -1261,7 +1273,7 @@ body {
   color: var(--heading-ink);
   max-width: 660px;
   margin: 0;
-  font-family: var(--display);
+  font-family: var(--heading-font);
   font-size: clamp(54px, 5.2vw, 84px);
   font-weight: 600;
   line-height: 0.94;
@@ -1348,17 +1360,6 @@ body {
 
 /* Terminal owns a real shell palette rather than borrowing the brand theme. */
 .terminal-window {
-  --terminal-bg: #181818;
-  --terminal-bar: #272727;
-  --terminal-panel: #1f1f1f;
-  --terminal-border: #383838;
-  --terminal-fg: #f4f4f4;
-  --terminal-dim: #8b8b8b;
-  --terminal-cyan: #00d7ff;
-  --terminal-green: #5af78e;
-  --terminal-blue: #57c7ff;
-  --terminal-yellow: #f3f99d;
-  --terminal-red: #ff5f57;
   border-color: var(--terminal-border);
   color: var(--terminal-fg);
   background: var(--terminal-bg);
@@ -1382,9 +1383,9 @@ body {
   box-shadow: none;
 }
 
-.terminal-lights i:nth-child(2) { background: #febc2e; }
-.terminal-lights i:nth-child(3) { background: #28c840; }
-.terminal-title { color: #c8c8c8; }
+.terminal-lights i:nth-child(2) { background: var(--terminal-light-amber); }
+.terminal-lights i:nth-child(3) { background: var(--terminal-light-green); }
+.terminal-title { color: var(--terminal-title); }
 
 .terminal-modebar {
   display: flex;
@@ -1393,7 +1394,7 @@ body {
   gap: 9px;
   padding: 0 22px;
   border-bottom: 1px solid var(--terminal-border);
-  background: #1f1f1f;
+  background: var(--terminal-panel);
 }
 
 .terminal-mode-button {
@@ -1405,7 +1406,7 @@ body {
   place-items: center;
   border: 0;
   border-radius: 10px;
-  color: #b9b9b9;
+  color: var(--terminal-tab-ink);
   background: var(--terminal-border);
   font-family: var(--mono);
   font-size: 9px;
@@ -1436,7 +1437,7 @@ body {
   padding: 0 13px;
   place-items: center;
   border-radius: 9px;
-  background: #1f1f1f;
+  background: var(--terminal-panel);
 }
 
 .terminal-mode-button:hover::before,
@@ -1457,12 +1458,12 @@ body {
   box-shadow: 0 0 16px rgba(0, 215, 255, 0.12);
 }
 
-.terminal-mode-button.is-active > span { background: #272727; }
+.terminal-mode-button.is-active > span { background: var(--terminal-bar); }
 
 .terminal-transcript {
   height: 396px;
   background: var(--terminal-bg);
-  scrollbar-color: #4a4a4a transparent;
+  scrollbar-color: var(--terminal-scrollbar) transparent;
 }
 
 /* The terminal body is intentionally plain: description, then real code. */
@@ -1499,14 +1500,14 @@ body {
   border: 1px solid transparent;
   border-radius: 7px;
   background: transparent;
-  color: #858585;
+  color: var(--terminal-muted);
   transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
 }
 
 .terminal-copy:hover,
 .terminal-copy:focus-visible {
-  border-color: #666;
-  background: #272727;
+  border-color: var(--terminal-focus-border);
+  background: var(--terminal-bar);
   color: var(--terminal-fg);
   outline: none;
 }
@@ -1545,7 +1546,7 @@ body {
 .terminal-profile p {
   max-width: 660px;
   margin: 14px 0 0;
-  color: #a7a7a7;
+  color: var(--terminal-profile-ink);
   font-family: var(--sans);
   font-size: 14px;
   font-weight: 500;
@@ -1556,7 +1557,7 @@ body {
 .terminal-code {
   min-width: max-content;
   margin: 0;
-  color: #d4d4d4;
+  color: var(--terminal-code-ink);
   font-family: var(--mono);
   font-size: 14px;
   font-weight: 520;
@@ -1579,13 +1580,13 @@ body {
   font: inherit;
 }
 
-.terminal-code .syntax-comment { color: #6a9955; }
-.terminal-code .syntax-executable { color: #4ec9b0; }
-.terminal-code .syntax-command { color: #9cdcfe; }
-.terminal-code .syntax-option { color: #dcdcaa; }
-.terminal-code .syntax-string { color: #ce9178; }
+.terminal-code .syntax-comment { color: var(--terminal-syntax-comment); }
+.terminal-code .syntax-executable { color: var(--terminal-syntax-executable); }
+.terminal-code .syntax-command { color: var(--terminal-syntax-command); }
+.terminal-code .syntax-option { color: var(--terminal-syntax-option); }
+.terminal-code .syntax-string { color: var(--terminal-syntax-string); }
 
-.terminal-code .syntax-keyword { color: #c586c0; }
+.terminal-code .syntax-keyword { color: var(--terminal-syntax-keyword); }
 
 @keyframes terminal-border-spin {
   to { transform: rotate(1turn); }
@@ -1683,7 +1684,7 @@ body {
   color: var(--heading-ink);
   max-width: 11ch;
   margin: 0;
-  font-family: var(--display);
+  font-family: var(--heading-font);
   font-size: clamp(40px, 4.6vw, 74px);
   font-weight: 600;
   line-height: 0.94;
@@ -2028,7 +2029,7 @@ body {
   color: var(--heading-ink);
   max-width: 15ch;
   margin: 0;
-  font-family: var(--display);
+  font-family: var(--heading-font);
   font-size: clamp(40px, 4.6vw, 74px);
   font-weight: 600;
   line-height: 0.94;
@@ -2064,7 +2065,7 @@ body {
 .about-principles h3,
 .about-contact h3 {
   margin: 0;
-  font-family: var(--display);
+  font-family: var(--heading-font);
   font-size: clamp(26px, 2.2vw, 36px);
   font-weight: 600;
   letter-spacing: -0.04em;
@@ -2225,7 +2226,7 @@ body {
   border: 0;
   border-radius: 8px;
   color: var(--panel);
-  background: #ffffff;
+  background: var(--white);
   box-shadow:
     inset 0 -1px 0 rgb(0 0 0 / 0.12),
     0 8px 22px rgb(0 0 0 / 0.26);
@@ -2522,8 +2523,10 @@ body {
 }
 
 /* Jersey 25 draws letters on a denser pixel grid than the hero's Pixelify
-   accents, preserving the block-built character without sacrificing clarity. */
-.site-main > section:not(.hero) :is(h2, h3, h4){
+   accents, preserving the block-built character without sacrificing clarity.
+   The main section headings are excluded: they use --heading-font from their
+   own rules. :where keeps the exclusion from raising this rule's specificity. */
+.site-main > section:not(.hero) :is(h2, h3, h4):not(:where(#benefit-title, .benefit-header h3, #sectors-title, #command-title, #faq-title, #about-title, .principles-heading h3)) {
   font-family: "Jersey 25", "Pixelify Sans", monospace;
   font-weight: 400;
   letter-spacing: 0.015em;
