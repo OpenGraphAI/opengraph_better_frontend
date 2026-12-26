@@ -1,5 +1,6 @@
 import { animate, stagger } from "animejs";
 import Lenis from "lenis";
+import "./tailwind.css";
 import "lenis/dist/lenis.css";
 import "./styles.css";
 import "./bento.css";

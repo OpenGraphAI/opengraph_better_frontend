@@ -1,0 +1,50 @@
+/* Tailwind v4 entry.
+   Preflight (Tailwind's reset) is deliberately left out: the existing styles
+   assume browser defaults, and the reset would restyle every page.
+   Utilities live in a cascade layer, so the unlayered project CSS still wins
+   wherever both set the same property.
+
+   Colours come from theme.css, never from Tailwind's default palette. */
+
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-black: #000000;
+  --color-white: #ffffff;
+
+  --font-*: initial;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-heading: "Google Sans", "Geist", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-base: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-timing-function: var(--ease-base);
+  --default-transition-duration: 300ms;
+}
+
+/* Semantic colours read the live theme tokens, so data-theme switches still work. */
+@theme inline {
+  --color-ground: var(--ground);
+  --color-ground-ink: var(--ground-ink);
+  --color-heading: var(--heading-ink);
+  --color-body: var(--body-ink);
+  --color-stage: var(--stage);
+  --color-ink-strong: var(--ink-strong);
+  --color-ink-soft: var(--ink-soft);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-paper: var(--paper);
+  --color-paper-ink: var(--paper-ink);
+  --color-paper-ink-dim: var(--paper-ink-dim);
+  --color-panel: var(--panel);
+  --color-panel-deep: var(--panel-deep);
+  --color-panel-ink: var(--panel-ink);
+  --color-signal: var(--signal);
+  --color-signal-contrast: var(--signal-contrast);
+  --color-cited: var(--cited);
+}

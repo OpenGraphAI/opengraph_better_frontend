@@ -1,3 +1,4 @@
+import "./tailwind.css";
 import "./styles.css";
 import "./page.css";
 import "./page-rows.css";

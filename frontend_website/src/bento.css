@@ -23,7 +23,7 @@
   background:
     linear-gradient(rgb(var(--ground-ink-rgb) / 0.025) 1px, transparent 1px),
     linear-gradient(90deg, rgb(var(--ground-ink-rgb) / 0.025) 1px, transparent 1px),
-    #ffffff;
+    var(--white);
   background-size: 22px 22px, 22px 22px;
   box-shadow:
     0 22px 52px rgb(var(--shadow-rgb) / 0.09),
@@ -36,7 +36,7 @@
   border-color: rgb(var(--ground-ink-rgb) / 0.2);
   box-shadow:
     0 30px 68px rgb(var(--shadow-rgb) / 0.12),
-    inset 0 1px 0 #fff;
+    inset 0 1px 0 var(--white);
   transform: translateY(-4px);
 }
 
@@ -87,7 +87,7 @@
 .benefit-bento-copy h3 {
   color: var(--heading-ink);
   margin: 0 0 10px;
-  font-family: var(--display);
+  font-family: var(--heading-font);
   font-size: clamp(25px, 2vw, 34px);
   font-weight: 600;
   line-height: 1;
@@ -109,7 +109,7 @@
   background: rgba(255, 255, 255, 0.72);
   box-shadow:
     0 16px 34px rgb(var(--shadow-rgb) / 0.08),
-    inset 0 1px 0 #fff;
+    inset 0 1px 0 var(--white);
 }
 
 .benefit-bento-agent {
@@ -121,7 +121,7 @@
   overflow: hidden;
   border-color: rgb(var(--ground-ink-rgb) / 0.12);
   border-radius: 22px;
-  background: #fff;
+  background: var(--white);
   box-shadow:
     0 24px 56px rgb(var(--shadow-rgb) / 0.14),
     0 0 0 1px rgba(255, 255, 255, 0.9) inset;
@@ -135,7 +135,7 @@
   width: 100%;
   height: 392px;
   border: 0;
-  background: #fff;
+  background: var(--white);
   pointer-events: none;
 }
 
@@ -194,7 +194,7 @@
 .use-case-copy h3 {
   color: var(--heading-ink);
   margin: 0 0 12px;
-  font-family: var(--display);
+  font-family: var(--heading-font);
   font-size: clamp(28px, 2.7vw, 42px);
   font-weight: 600;
   line-height: 1.04;
@@ -210,7 +210,7 @@
 }
 
 .use-case-copy ul { display: grid; gap: 11px; margin: 0; padding: 0; list-style: none; }
-.use-case-copy li { position: relative; padding-left: 18px; color: rgb(var(--ground-ink-rgb) / 0.62); font-size: 14px; line-height: 1.5; }
+.use-case-copy li { position: relative; padding-left: 18px; color: var(--body-ink); font-size: 14px; line-height: 1.5; }
 .use-case-copy li::before { position: absolute; top: 8px; left: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--ground-ink); content: ""; }
 
 /* Liquid-glass pill: a frosted, slightly tinted lens over the card's grid,
@@ -256,7 +256,7 @@
   box-shadow:
     0 1px 1px rgb(var(--shadow-rgb) / 0.05),
     0 10px 26px rgb(var(--shadow-rgb) / 0.11),
-    inset 0 1px 0 #fff,
+    inset 0 1px 0 var(--white),
     inset 0 -1px 0 rgb(var(--ground-ink-rgb) / 0.07),
     inset 0 0 0 1px rgb(var(--ground-ink-rgb) / 0.07);
   transform: translateY(-1px);
@@ -304,7 +304,7 @@
   transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
 }
 
-.use-case-arrow:hover { border-color: rgb(var(--signal-rgb) / 0.45); color: var(--signal); background: #fff; }
+.use-case-arrow:hover { border-color: rgb(var(--signal-rgb) / 0.45); color: var(--signal); background: var(--white); }
 .use-case-arrow:active { transform: scale(0.94); }
 .use-case-arrow svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .use-case-controls button:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; }
@@ -322,7 +322,7 @@
   margin: 0;
   overflow: hidden;
   border-radius: 12px;
-  background: var(--shot-fill, #a99c88);
+  background: var(--shot-fill, var(--shot-fill-default));
   container-type: inline-size;
   isolation: isolate;
 }
@@ -386,7 +386,7 @@
 }
 
 .shot-links line {
-  stroke: #fff;
+  stroke: var(--white);
   stroke-width: 2;
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
@@ -394,7 +394,7 @@
 
 /* Each detection's node, where its relations meet. */
 .shot-links circle {
-  fill: #fff;
+  fill: var(--white);
   stroke: rgb(17 19 23 / 0.5);
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
@@ -427,7 +427,7 @@
   padding: 2px 6px 2px 5px;
   border-radius: 4px;
   background: rgb(17 19 23 / 0.92);
-  color: #fff;
+  color: var(--white);
   font-family: var(--mono);
   font-size: 10px;
   font-weight: 600;

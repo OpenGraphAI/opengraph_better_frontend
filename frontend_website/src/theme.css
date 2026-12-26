@@ -1,5 +1,6 @@
 /* Palette layer.
-   styles.css never names a colour — it only reads the tokens below.
+   This is the only stylesheet that names a colour. Every other stylesheet,
+   including docs.css, reads the tokens below.
 
    Roles:
      --ground   page canvas
@@ -68,4 +69,223 @@
   --code-fn-dark: #8db4ff;
   --code-punct-dark: #65708f;
   --code-arg-dark: #c9d7ff;
+}
+
+/* Shared tokens. Plain values, no theme switching. */
+:root {
+  /* Headings and sub-headings. Body copy stays on --sans (Geist) in --body-ink. */
+  --heading-font: "Google Sans", "Geist", ui-sans-serif, system-ui, sans-serif;
+
+  --white: #ffffff;
+  --black: #000000;
+
+  /* Code highlighting on dark code blocks (product pages and dark docs). */
+  --code-dark-keyword: #c9a7e8;
+  --code-dark-string: #9bc791;
+  --code-dark-number: #e0c67f;
+  --code-dark-title: #dba8b7;
+  --code-dark-attr: #b8cba9;
+
+  /* Terminal demo: a real shell palette, not the brand theme. */
+  --terminal-bg: #181818;
+  --terminal-bar: #272727;
+  --terminal-panel: #1f1f1f;
+  --terminal-border: #383838;
+  --terminal-fg: #f4f4f4;
+  --terminal-dim: #8b8b8b;
+  --terminal-cyan: #00d7ff;
+  --terminal-green: #5af78e;
+  --terminal-blue: #57c7ff;
+  --terminal-yellow: #f3f99d;
+  --terminal-red: #ff5f57;
+  --terminal-light-amber: #febc2e;
+  --terminal-light-green: #28c840;
+  --terminal-title: #c8c8c8;
+  --terminal-tab-ink: #b9b9b9;
+  --terminal-scrollbar: #4a4a4a;
+  --terminal-muted: #858585;
+  --terminal-focus-border: #666666;
+  --terminal-profile-ink: #a7a7a7;
+  --terminal-code-ink: #d4d4d4;
+  --terminal-syntax-comment: #6a9955;
+  --terminal-syntax-executable: #4ec9b0;
+  --terminal-syntax-command: #9cdcfe;
+  --terminal-syntax-option: #dcdcaa;
+  --terminal-syntax-string: #ce9178;
+  --terminal-syntax-keyword: #c586c0;
+
+  /* Mockups. These imitate real documents and apps, so they keep their own colours. */
+  /* PDF reader and paper figure. */
+  --pdf-toolbar: #f6f5f2;
+  --pdf-desk: #e8e6e1;
+  --pdf-page: #fffefb;
+  --pdf-ink: #34322e;
+  --pdf-rule: #e6e2da;
+  --pdf-muted: #8a857b;
+  --pdf-heading: #1f1e1b;
+  --pdf-figure-ink: #6b675f;
+  --pdf-figure-grid: #ece9e3;
+  --pdf-figure-axis: #a9a49a;
+  --pdf-figure-line: #9a958c;
+
+  /* Spreadsheet. */
+  --sheet-line: #dadce0;
+  --sheet-ink: #202124;
+  --sheet-ink-soft: #3c4043;
+  --sheet-fx: #80868b;
+  --sheet-grid: #e2e3e3;
+  --sheet-header: #f8f9fa;
+  --sheet-header-ink: #5f6368;
+  --sheet-cited: #e8eefc;
+
+  /* Bento scenes. */
+  --shot-fill-default: #a99c88;
+  --scene-rec-red: #ff5b4f;
+  --scene-query-ink: #a9c0ff;
+  --scene-ok-green: #2f9e5b;
+
+  /* Product films: the chat client mockup. */
+  --film-photo: #d8d2c6;
+  --film-cc-border: #e1e0d9;
+  --film-cc-ink: #383835;
+  --film-cc-strong: #0b0b0b;
+  --film-cc-muted: #898781;
+  --film-cc-faint: #a5a49a;
+  --film-cc-said-bg: #ebf4fc;
+  --film-cc-said-ink: #256abf;
+  --film-cc-brand: #d97757;
+  --film-cc-done: #1a8633;
+  --film-cc-composer: #f6f6f4;
+}
+
+/* Documentation theme. docs/index.html sets data-docs-theme. */
+:root[data-docs-theme="dark"] {
+  color-scheme: dark;
+  --docs-bg: #1f1f1f;
+  --docs-header: #181818;
+  --docs-sidebar: #181818;
+  --docs-surface: #181818;
+  --docs-surface-raised: #272727;
+  --docs-surface-hover: #313131;
+  --docs-text: #f5f5f3;
+  --docs-text-soft: #d1d1ce;
+  --docs-heading: var(--docs-text);
+  --docs-body: var(--docs-text-soft);
+  --docs-muted: #a4a4a0;
+  --docs-faint: #737370;
+  --docs-border: #303032;
+  --docs-border-strong: #454549;
+  --docs-code: #000000;
+  --docs-code-text: #e8e8e5;
+  --docs-code-scroll-thumb: rgba(255, 255, 255, 0.25);
+  --docs-code-scroll-thumb-hover: rgba(255, 255, 255, 0.45);
+  --docs-code-scroll-track: rgba(0, 0, 0, 0.2);
+  --docs-code-action: #181818;
+  --docs-code-action-border: #30333a;
+  --docs-code-action-border-hover: #4b505b;
+  --docs-code-action-text: #9da2ae;
+  --docs-code-action-text-hover: #ffffff;
+  --docs-hl-comment: #777a75;
+  --docs-hl-keyword: var(--code-dark-keyword);
+  --docs-hl-string: var(--code-dark-string);
+  --docs-hl-number: var(--code-dark-number);
+  --docs-hl-title: var(--code-dark-title);
+  --docs-hl-attr: var(--code-dark-attr);
+  --docs-hl-deletion: #d09b9b;
+  --docs-callout: #272727;
+  --docs-accent: #deded9;
+  --docs-primary-button: #f3f2ee;
+  --docs-primary-button-text: #181818;
+  --docs-shadow: 0 20px 48px rgba(0, 0, 0, 0.32);
+}
+
+:root[data-docs-theme="light"] {
+  color-scheme: light;
+  --docs-bg: #f7f7f7;
+  --docs-header: #ffffff;
+  --docs-sidebar: #f7f7f7;
+  --docs-surface: #ffffff;
+  --docs-surface-raised: #ffffff;
+  --docs-surface-hover: #ebe8e1;
+  --docs-text: #151619;
+  --docs-text-soft: #3f4146;
+  --docs-heading: #2b2f36;
+  --docs-body: #5a5f69;
+  --docs-muted: #6f6e69;
+  --docs-faint: #96938b;
+  --docs-border: #ddd9d1;
+  --docs-border-strong: #c6c1b7;
+  --docs-code: #ffffff;
+  --docs-code-text: #1f2328;
+  --docs-code-scroll-thumb: rgba(17, 19, 24, 0.2);
+  --docs-code-scroll-thumb-hover: rgba(17, 19, 24, 0.36);
+  --docs-code-scroll-track: rgba(17, 19, 24, 0.05);
+  --docs-code-action: #f7f7f7;
+  --docs-code-action-border: #ddd9d1;
+  --docs-code-action-border-hover: #b8b3a8;
+  --docs-code-action-text: #5c5d62;
+  --docs-code-action-text-hover: #111318;
+  --docs-hl-comment: #6e7781;
+  --docs-hl-keyword: #7c3aaf;
+  --docs-hl-string: #1d6b2f;
+  --docs-hl-number: #8a5a00;
+  --docs-hl-title: #a3305a;
+  --docs-hl-attr: #0f5c8c;
+  --docs-hl-deletion: #b42318;
+  --docs-callout: #efefec;
+  --docs-accent: #343538;
+  --docs-primary-button: #16171a;
+  --docs-primary-button-text: #ffffff;
+  --docs-shadow: 0 20px 48px rgba(45, 39, 28, 0.12);
+}
+
+:root[data-docs-theme="light"] {
+  --docs-assistant-ink-light: #111216;
+}
+
+/* Chat drawer: strictly monochrome, ChatGPT-style bubbles. */
+:root[data-docs-theme="dark"] {
+  --chat-bg: #000000;
+  --chat-text: #ececec;
+  --chat-strong: #ffffff;
+  --chat-muted: #8e8e8e;
+  --chat-faint: #5c5c5c;
+  --chat-border: #1f1f1f;
+  --chat-bubble: #262626;
+  --chat-bubble-text: #ffffff;
+  --chat-hover: #1a1a1a;
+  --chat-composer: #141414;
+  --chat-composer-border: #2c2c2c;
+  --chat-composer-focus: #4a4a4a;
+  --chat-code: #0b0b0b;
+  --chat-code-border: #262626;
+  --chat-inline-code: #1f1f1f;
+  --chat-send: #ffffff;
+  --chat-send-text: #000000;
+  --chat-send-disabled: #2e2e2e;
+  --chat-send-disabled-text: #6b6b6b;
+  --chat-shadow: -24px 0 64px rgba(0, 0, 0, 0.7);
+}
+
+:root[data-docs-theme="light"] {
+  --chat-bg: #ffffff;
+  --chat-text: #1a1a1a;
+  --chat-strong: #000000;
+  --chat-muted: #6b6b6b;
+  --chat-faint: #a3a3a3;
+  --chat-border: #ececec;
+  --chat-bubble: #f2f2f2;
+  --chat-bubble-text: #000000;
+  --chat-hover: #f2f2f2;
+  --chat-composer: #ffffff;
+  --chat-composer-border: #dcdcdc;
+  --chat-composer-focus: #9e9e9e;
+  --chat-code: #f7f7f7;
+  --chat-code-border: #e6e6e6;
+  --chat-inline-code: #ededed;
+  --chat-send: #000000;
+  --chat-send-text: #ffffff;
+  --chat-send-disabled: #e3e3e3;
+  --chat-send-disabled-text: #a3a3a3;
+  --chat-shadow: -24px 0 64px rgba(0, 0, 0, 0.12);
 }

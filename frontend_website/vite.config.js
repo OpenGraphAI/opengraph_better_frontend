@@ -1,9 +1,10 @@
 import { resolve } from "node:path";
+import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 import { seoPages } from "./scripts/seo-pages.mjs";
 
 export default defineConfig({
-  plugins: [seoPages()],
+  plugins: [tailwindcss(), seoPages()],
   build: {
     rollupOptions: {
       input: {
