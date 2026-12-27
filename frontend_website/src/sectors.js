@@ -1,12 +1,14 @@
 // "An Open Memory Schema For The Physical World" cards. Swap the placeholder
 // media or routes here; set `video` (and keep `image` as its poster) to play a
-// clip instead of a still.
+// clip instead of a still. `hideLabel` keeps the label for screen readers only.
 export const SECTORS = [
   {
     label: "Creative",
     href: "/creative",
-    image: "https://picsum.photos/seed/opengraph-creative/1200/900",
-    alt: "Film crew reviewing footage on a monitor in a studio",
+    hideLabel: true,
+    video: "/video/street-view.mp4",
+    image: "/video/street-view-poster.webp",
+    alt: "City street scenes: pedestrians at a crossing, a fruit market and a parked delivery bike",
   },
   {
     label: "Physical AI",
@@ -28,7 +30,7 @@ const ARROW_PATH =
 function createMedia({ image, video, alt }) {
   if (video) {
     const clip = document.createElement("video");
-    Object.assign(clip, { src: video, poster: image, muted: true, loop: true, playsInline: true, autoplay: true });
+    Object.assign(clip, { src: video, poster: image, preload: "none", muted: true, defaultMuted: true, loop: true, playsInline: true });
     clip.setAttribute("aria-label", alt);
     clip.className = "sector-card-media";
     return clip;
@@ -45,13 +47,16 @@ function createCard(sector) {
   link.className = "sector-card";
   link.href = sector.href;
 
-  const label = document.createElement("span");
-  label.className = "sector-card-label";
-  label.textContent = sector.label;
-
   const bar = document.createElement("span");
   bar.className = "sector-card-bar";
-  bar.append(label);
+  if (sector.hideLabel) {
+    link.setAttribute("aria-label", sector.label);
+  } else {
+    const label = document.createElement("span");
+    label.className = "sector-card-label";
+    label.textContent = sector.label;
+    bar.append(label);
+  }
   bar.insertAdjacentHTML(
     "beforeend",
     `<span class="sector-card-arrow" aria-hidden="true"><svg viewBox="0 0 256 256"><path d="${ARROW_PATH}" /></svg></span>`,
@@ -62,6 +67,17 @@ function createCard(sector) {
   return item;
 }
 
+// Clips load and play only while on screen; reduced motion keeps the poster.
+function playInView(clips) {
+  const observer = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) target.play().catch(() => {});
+      else target.pause();
+    }
+  });
+  clips.forEach((clip) => observer.observe(clip));
+}
+
 export function initialiseSectors() {
   const section = document.querySelector("[data-sectors]");
   const list = section?.querySelector("[data-sectors-list]");
@@ -69,6 +85,7 @@ export function initialiseSectors() {
   list.replaceChildren(...SECTORS.map(createCard));
 
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  playInView(list.querySelectorAll("video"));
   section.classList.add("is-armed");
   const observer = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;

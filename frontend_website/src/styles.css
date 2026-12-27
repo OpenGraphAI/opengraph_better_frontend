@@ -2526,7 +2526,7 @@ body {
    accents, preserving the block-built character without sacrificing clarity.
    The main section headings are excluded: they use --heading-font from their
    own rules. :where keeps the exclusion from raising this rule's specificity. */
-.site-main > section:not(.hero) :is(h2, h3, h4):not(:where(#benefit-title, .benefit-header h3, #sectors-title, #command-title, #faq-title, #about-title, .principles-heading h3)) {
+.site-main > section:not(.hero) :is(h2, h3, h4):not(:where(#benefit-title, .benefit-header h3, #sectors-title, .bento-subheading, #command-title, #faq-title, #about-title, .principles-heading h3)) {
   font-family: "Jersey 25", "Pixelify Sans", monospace;
   font-weight: 400;
   letter-spacing: 0.015em;

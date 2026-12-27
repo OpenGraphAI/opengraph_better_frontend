@@ -98,6 +98,7 @@
 .sector-card-arrow {
   display: grid;
   flex: none;
+  margin-left: auto;
   width: clamp(32px, 10cqi, 48px);
   aspect-ratio: 1;
   place-items: center;
