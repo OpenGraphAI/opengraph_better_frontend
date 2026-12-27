@@ -15,6 +15,8 @@ renders/
 # The landing page loop cuts are site assets and must ship with deploys.
 !frontend_website/public/video/graph-loop-*.mp4
 !frontend_website/public/video/street-view.mp4
+!frontend_website/public/video/robotics.mp4
+!frontend_website/public/video/audio.mp4
 claude-desktop-mockup/
 .claude/skills/
 .claude/worktrees/
