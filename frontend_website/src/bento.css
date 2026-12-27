@@ -5,9 +5,25 @@
 .benefit-bento {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-auto-rows: minmax(470px, auto);
   gap: clamp(14px, 1.5vw, 24px);
   perspective: 1200px;
+}
+
+/* Minimum heights sit on the cards, not the grid rows, so the sub-heading's
+   row is only as tall as its text. :where lets per-card heights override. */
+:where(.benefit-bento-item) { min-height: 470px; }
+
+.bento-subheading {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--heading-ink);
+  font-family: var(--heading-font);
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+  text-align: left;
+  text-wrap: balance;
 }
 
 .benefit-bento-item {
@@ -526,8 +542,9 @@
 @media (max-width: 1050px) {
   .benefit-bento {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: minmax(440px, auto);
   }
+
+  :where(.benefit-bento-item) { min-height: 440px; }
 
   .benefit-bento-item-agent { grid-column: 1 / -1; }
 
@@ -540,7 +557,6 @@
 @media (max-width: 700px) {
   .benefit-bento {
     grid-template-columns: 1fr;
-    grid-auto-rows: auto;
   }
 
   .benefit-bento-item { min-height: 390px; }
