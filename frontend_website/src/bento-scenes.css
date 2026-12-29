@@ -318,13 +318,11 @@
 .paper-sheet th:first-child { text-align: left; }
 
 .paper-sheet .is-cited {
-  background: rgb(var(--cited-rgb) / 0.08);
-  font-weight: 700;
   outline: 2px solid var(--cited);
   outline-offset: -2px;
 }
 
-/* Narrow scenes keep the claim and the cell that backs it. */
+/* Narrow scenes keep the claim and the table that backs it. */
 @container (max-width: 470px) {
   .paper-ui { grid-template-columns: minmax(0, 1fr); }
   .paper-figure,

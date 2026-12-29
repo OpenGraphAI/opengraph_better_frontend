@@ -4,6 +4,8 @@ dist
 build
 .tools/
 docs/
+# The published documentation; without this, new pages are silently left out of commits.
+!frontend_website/docs/
 WEBSITE_ARCHICTECTURE.md
 .agents/
 skills-lock.json

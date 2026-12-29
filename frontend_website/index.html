@@ -5,26 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Turn multimodal data into knowledge graphs for AI agents. Connect entities, retrieve relationships, and trace answers to source evidence with OpenGraph AI."
+      content="Open-source memory layer for physical AI. Turn images, documents, and tables into knowledge graphs that robots and AI agents can query, with sources."
     />
-    <title>Knowledge Graphs for AI Agents | OpenGraph AI</title>
-    <link rel="canonical" href="https://opengraphai.io/" />
+    <title>Knowledge Graph Memory for Physical AI &amp; Agents | OpenGraph AI</title>
+    <link rel="canonical" href="https://www.opengraphai.io/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#f7f7f7" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="OpenGraph AI" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:url" content="https://opengraphai.io/" />
-    <meta property="og:title" content="Knowledge Graphs for AI Agents | OpenGraph AI" />
-    <meta property="og:description" content="Connect multimodal data, retrieve relationships, and trace answers to evidence. An open context layer for AI agents." />
-    <meta property="og:image" content="https://opengraphai.io/social-card.png" />
+    <meta property="og:url" content="https://www.opengraphai.io/" />
+    <meta property="og:title" content="Knowledge Graph Memory for Physical AI &amp; Agents | OpenGraph AI" />
+    <meta property="og:description" content="Open-source memory layer for physical AI. Turn images, documents, and tables into knowledge graphs that robots and AI agents can query, with sources." />
+    <meta property="og:image" content="https://www.opengraphai.io/social-card.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="OpenGraph AI — Knowledge graphs for agents that need to reason." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Knowledge Graphs for AI Agents | OpenGraph AI" />
-    <meta name="twitter:description" content="Connect multimodal data, retrieve relationships, and trace answers to evidence." />
-    <meta name="twitter:image" content="https://opengraphai.io/social-card.png" />
+    <meta name="twitter:title" content="Knowledge Graph Memory for Physical AI &amp; Agents | OpenGraph AI" />
+    <meta name="twitter:description" content="Open-source memory layer for physical AI. Turn images, documents, and tables into knowledge graphs that robots and AI agents can query, with sources." />
+    <meta name="twitter:image" content="https://www.opengraphai.io/social-card.png" />
     <meta name="twitter:image:alt" content="OpenGraph AI — Knowledge graphs for agents that need to reason." />
     <script type="application/ld+json">
       {
@@ -32,19 +32,19 @@
         "@graph": [
           {
             "@type": "Organization",
-            "@id": "https://opengraphai.io/#organization",
+            "@id": "https://www.opengraphai.io/#organization",
             "name": "OpenGraph AI",
             "url": "https://www.opengraphai.io/",
-            "logo": "https://opengraphai.io/opengraph-logo.svg",
+            "logo": "https://www.opengraphai.io/opengraph-logo.svg",
             "sameAs": ["https://github.com/OpenGraphAI/opengraph-ai", "https://www.linkedin.com/company/opengraph-ai/", "https://huggingface.co/OpenGraph-AI"]
           },
           {
             "@type": "WebSite",
-            "@id": "https://opengraphai.io/#website",
+            "@id": "https://www.opengraphai.io/#website",
             "name": "OpenGraph AI",
-            "url": "https://opengraphai.io/",
+            "url": "https://www.opengraphai.io/",
             "inLanguage": "en",
-            "publisher": { "@id": "https://opengraphai.io/#organization" },
+            "publisher": { "@id": "https://www.opengraphai.io/#organization" },
             "description": "An open context layer that turns multimodal data into queryable knowledge graphs for AI agents."
           }
         ]
@@ -264,7 +264,7 @@
                     <ol class="agent-calls">
                       <li>
                         <span class="agent-tool">opengraph-table <span>query_graph</span></span>
-                        <span class="agent-result"><span><code>north_yard</code> status “damaged”</span><small>site-reports.xlsx, Sites, row 7</small></span>
+                        <span class="agent-result"><span><code>north_yard</code> status “damaged”</span><small>site-reports.xlsx</small></span>
                       </li>
                       <li>
                         <span class="agent-tool">opengraph-text <span>query_graph</span></span>
@@ -321,14 +321,14 @@
                         <figcaption><code>fig-3.png</code><span>has_text “Capacity retention (%)”</span></figcaption>
                       </figure>
                       <figure class="paper-sheet">
-                        <table>
+                        <table class="is-cited">
                           <thead><tr><th>Cycle</th><th>Baseline</th><th>Additive</th></tr></thead>
                           <tbody>
                             <tr><th>250</th><td>88.2</td><td>95.6</td></tr>
-                            <tr><th>500</th><td>78.4</td><td class="is-cited">91.1</td></tr>
+                            <tr><th>500</th><td>78.4</td><td>91.1</td></tr>
                           </tbody>
                         </table>
-                        <figcaption><code>supplement.xlsx</code><span>sheet S2, row 14</span></figcaption>
+                        <figcaption><code>supplement.xlsx</code><span>sheet S2</span></figcaption>
                       </figure>
                     </div>
                   </div>
@@ -337,7 +337,7 @@
                   <h3>Research</h3>
                   <p>Connect papers, figures, and data.</p>
                   <ul>
-                    <li>Link claims, figures, and data tables in one graph.</li>
+                    <li>Query claims, figures, and data tables from one agent.</li>
                     <li>Explore connections across findings and concepts.</li>
                     <li>Trace every answer back to the file it came from.</li>
                   </ul>
@@ -455,8 +455,8 @@
 
           <article class="benefit-bento-item benefit-bento-item-provenance" data-benefit-card data-provenance>
             <div class="benefit-bento-copy">
-              <h3>Every node points back to its source.</h3>
-              <span>Pick a source type to see the box, sentence, or cell a node was extracted from.</span>
+              <h3>Trace answers back to your files.</h3>
+              <span>Image and document nodes keep the files they came from. Table graphs list the files and sheets they were built from.</span>
             </div>
             <p class="example-tag">Example output</p>
 
@@ -515,7 +515,7 @@
 
               <div class="provenance-panel" role="tabpanel" id="provenance-panel-table" aria-labelledby="provenance-tab-table" data-provenance-panel hidden>
                 <figure class="source-frame">
-                  <div class="xlsx-formula"><span class="xlsx-ref">A4</span><span class="xlsx-fx">fx</span><span>Corvane Robotics</span></div>
+                  <p class="xlsx-file">suppliers.xlsx</p>
                   <div class="xlsx-grid">
                     <table>
                       <thead><tr><th></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead>
@@ -523,7 +523,7 @@
                         <tr><th scope="row">1</th><td class="xlsx-head">Supplier</td><td class="xlsx-head">Region</td><td class="xlsx-head">Renewal</td></tr>
                         <tr><th scope="row">2</th><td>Halden Components</td><td>EU</td><td>2026-03</td></tr>
                         <tr><th scope="row">3</th><td>Pellworth Supply</td><td>US</td><td>2025-11</td></tr>
-                        <tr class="is-cited"><th scope="row">4</th><td class="xlsx-active">Corvane Robotics</td><td>US</td><td>2026-07</td></tr>
+                        <tr><th scope="row">4</th><td>Corvane Robotics</td><td>US</td><td>2026-07</td></tr>
                         <tr><th scope="row">5</th><td>Kessel Drive Systems</td><td>EU</td><td>2026-01</td></tr>
                       </tbody>
                     </table>
@@ -532,10 +532,9 @@
                 </figure>
                 <dl class="provenance-node">
                   <div><dt>type</dt><dd>"entity"</dd></div>
-                  <div class="is-cited"><dt>name</dt><dd>"Corvane Robotics"</dd></div>
+                  <div><dt>name</dt><dd>"Corvane Robotics"</dd></div>
                   <div><dt>entity_type</dt><dd>"organization"</dd></div>
-                  <div class="is-cited"><dt>source_cells</dt><dd>[{"row_index": 3, "col_index": 0}]</dd></div>
-                  <div><dt>confidence</dt><dd>0.93</dd></div>
+                  <div class="is-cited"><dt>graph sources</dt><dd>suppliers.xlsx<br />Contracts, Renewals</dd></div>
                 </dl>
               </div>
             </div>

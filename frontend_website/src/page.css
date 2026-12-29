@@ -97,6 +97,10 @@
   line-height: 0.98;
   letter-spacing: -0.045em;
   text-wrap: balance;
+  /* The gradient paints only inside the box, so make room for descenders (g, p, y)
+     and the last letter's edge without moving the text below. */
+  padding: 0 0.06em 0.2em 0;
+  margin-bottom: -0.2em;
 }
 
 .page-lede {

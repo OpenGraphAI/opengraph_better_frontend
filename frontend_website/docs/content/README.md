@@ -2,35 +2,51 @@
 
 ## Build context your agents can traverse
 
-OpenGraph AI converts heterogeneous source material into **queryable knowledge graphs**. It preserves entities, relationships, and source evidence so an agent can follow context across multiple steps instead of searching an unstructured collection of similar passages.
+OpenGraph AI turns images, documents, and tables into **queryable knowledge graphs**. Each graph records entities and the relationships between them, so an AI agent can follow connections across several steps. Image and document graphs also link every node to the files it came from.
 
-> **Current release**
->
-> `opengraph-image` is the first public implementation. It builds a graph from a folder of images, then exposes that graph through a CLI and five MCP tools.
+Each data type has its own Python package. All of them offer the same three things: a CLI, an MCP server for agents, and a plain `graph.json` file.
+
+| Package | Reads | Status | Install |
+| --- | --- | --- | --- |
+| [OpenGraph Image](opengraph-image/README.md) | `.jpg`, `.jpeg`, `.png`, `.webp`, `.gif` | 0.1.2 on PyPI | `pip install opengraph-image` |
+| [OpenGraph Text](opengraph-text/README.md) | `.txt`, `.md`, `.pdf` | 0.1.0 on PyPI | `pip install opengraph-text` |
+| [OpenGraph Table](opengraph-table/README.md) | `.csv`, `.tsv`, `.xlsx`, `.xls` | Preview | From source |
+
+All packages need Python 3.11 or newer and an Anthropic API key.
 
 ## Get started
 
 | Goal | Documentation |
 | --- | --- |
-| Build and query your first graph | [Quickstart](getting-started/quickstart.md) |
-| Connect Claude Code or Claude Desktop | [Connect Claude with MCP](getting-started/claude-mcp.md) |
-| Understand entities and relationships | [Context graphs](concepts/context-graphs.md) |
-| Review the complete tool surface | [MCP tools](reference/mcp-tools.md) |
+| Build a graph from a folder of images | [Image quickstart](getting-started/quickstart.md) |
+| Build a graph from documents and PDFs | [Text quickstart](getting-started/text-quickstart.md) |
+| Give Claude or Cursor access to your graphs | [Connect an agent with MCP](getting-started/claude-mcp.md) |
+| Understand entities, relationships, and evidence | [Context graphs](concepts/context-graphs.md) |
+| Load `graph.json` in your own code | [Graph format](reference/graph-format.md) |
+| Fix an error | [Troubleshooting](reference/troubleshooting.md) |
 
 ## Core workflow
 
 ```text
-source images → extraction → entities + relationships → graph.json
-                                                        ↓
-                                      CLI / MCP → grounded answer
+your files → extraction → entities + relationships → graph.json
+                                                      ↓
+                                    CLI / MCP → answer with sources
 ```
 
-1. **Build** a graph from source images.
-2. **Inspect** the extracted entities, relationships, and evidence.
+1. **Build** a graph from a folder of files.
+2. **Inspect** the extracted entities and relationships.
 3. **Query** the graph from the CLI or an MCP-compatible agent.
-4. **Trace** each result back to its source files.
+4. **Trace** results back to the files behind them.
 
-OpenGraph AI is open source under the Apache-2.0 license. The current public release focuses on images; the graph contract is designed to support additional modalities as the project develops.
+## What runs where
+
+Building and querying call Claude through the Anthropic API, so the content being processed is sent there and billed to your key. The graph is written to an `opengraph-out/` folder next to your files. Summaries, listings, and entity lookups read that local file and make no API calls.
+
+## Project status
+
+The packages are alpha software, released under the Apache-2.0 license. Commands and the graph format may change between releases. Audio support is in early development and can't be used yet.
+
+> **Not the Open Graph protocol.** OpenGraph AI is unrelated to the `og:` meta tags used for link previews, and to the `opengraph` package on PyPI. Install the package names listed above.
 
 ---
 

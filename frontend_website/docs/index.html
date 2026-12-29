@@ -10,21 +10,21 @@
     />
     <title>Documentation — OpenGraph AI</title>
     <link rel="icon" href="/opengraph-logo.svg" type="image/svg+xml" />
-    <link rel="canonical" href="https://opengraphai.io/docs/" />
+    <link rel="canonical" href="https://www.opengraphai.io/docs/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="OpenGraph AI" />
-    <meta property="og:url" content="https://opengraphai.io/docs/" />
+    <meta property="og:url" content="https://www.opengraphai.io/docs/" />
     <meta property="og:title" content="Knowledge Graph Documentation | OpenGraph AI" />
     <meta property="og:description" content="Build and query knowledge graphs with OpenGraph AI. Guides for the CLI, MCP tools, and connected source evidence." />
-    <meta property="og:image" content="https://opengraphai.io/social-card.png" />
+    <meta property="og:image" content="https://www.opengraphai.io/social-card.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="OpenGraph AI knowledge graph documentation" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Knowledge Graph Documentation | OpenGraph AI" />
     <meta name="twitter:description" content="Build and query knowledge graphs with OpenGraph AI. Guides for the CLI, MCP tools, and connected source evidence." />
-    <meta name="twitter:image" content="https://opengraphai.io/social-card.png" />
+    <meta name="twitter:image" content="https://www.opengraphai.io/social-card.png" />
     <meta name="twitter:image:alt" content="OpenGraph AI knowledge graph documentation" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -112,6 +112,29 @@
         </div>
         <article class="markdown-body" data-docs-article></article>
         <nav class="docs-pager" aria-label="Documentation pagination" data-docs-pager></nav>
+        <!-- Documentation-grounded query input. Docked below the text so it never covers it. -->
+        <div class="docs-ask-dock">
+          <form class="docs-assistant" data-assistant-form>
+            <div class="docs-assistant-context" data-assistant-context hidden>
+              <i data-icon="code" data-assistant-context-icon aria-hidden="true"></i>
+              <span data-assistant-context-label>Code block attached</span>
+              <button type="button" aria-label="Remove attachment" data-assistant-clear>
+                <i data-icon="x" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="docs-assistant-input-shell" data-assistant-input-shell>
+              <label class="visually-hidden" for="docs-assistant-input">Ask OpenGraph AI about this documentation</label>
+              <textarea id="docs-assistant-input" rows="1" placeholder="Ask the documentation…" autocomplete="off" aria-describedby="assistant-availability" data-assistant-input></textarea>
+
+              <div class="docs-assistant-toolbar">
+                <button class="docs-assistant-send" type="submit" aria-label="Send question" data-assistant-send>
+                  <i data-icon="paper-plane-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+            <p class="visually-hidden" id="assistant-availability">Answers draw on this documentation first and general knowledge where helpful.</p>
+          </form>
+        </div>
       </main>
 
       <aside class="docs-toc" aria-label="On this page">
@@ -119,28 +142,6 @@
         <nav data-docs-toc></nav>
       </aside>
     </div>
-
-    <!-- Documentation-grounded query input. -->
-    <form class="docs-assistant" data-assistant-form>
-      <div class="docs-assistant-context" data-assistant-context hidden>
-        <i data-icon="code" data-assistant-context-icon aria-hidden="true"></i>
-        <span data-assistant-context-label>Code block attached</span>
-        <button type="button" aria-label="Remove attachment" data-assistant-clear>
-          <i data-icon="x" aria-hidden="true"></i>
-        </button>
-      </div>
-      <div class="docs-assistant-input-shell" data-assistant-input-shell>
-        <label class="visually-hidden" for="docs-assistant-input">Ask OpenGraph AI about this documentation</label>
-        <textarea id="docs-assistant-input" rows="1" placeholder="Ask the documentation…" autocomplete="off" aria-describedby="assistant-availability" data-assistant-input></textarea>
-
-        <div class="docs-assistant-toolbar">
-          <button class="docs-assistant-send" type="submit" aria-label="Send question" data-assistant-send>
-            <i data-icon="paper-plane-right" aria-hidden="true"></i>
-          </button>
-        </div>
-      </div>
-      <p class="visually-hidden" id="assistant-availability">Answers draw on this documentation first and general knowledge where helpful.</p>
-    </form>
 
     <button class="docs-backdrop" type="button" aria-label="Close documentation navigation" data-docs-backdrop></button>
     <div class="docs-toast" role="status" aria-live="polite" data-docs-toast></div>

@@ -9,6 +9,10 @@ OpenGraph AI is an open-source context layer for AI agents. It turns your files 
 
 It ships as separate packages per data type. [OpenGraph Image](/products/opengraph-image/) and [OpenGraph Text](/products/opengraph-text/) are on PyPI; [OpenGraph Table](/products/opengraph-table/) is in preview.
 
+## Is this related to Open Graph meta tags?
+
+No. The Open Graph protocol is the set of `og:` tags that control how links look when shared on social media. OpenGraph AI builds knowledge graphs from your files for AI agents. The `opengraph` package on PyPI is also unrelated; ours are `opengraph-image` and `opengraph-text`.
+
 ## How is this different from vector search or RAG?
 
 Vector search finds passages that *look* similar to a question. A graph stores explicit, typed relationships, so an agent can follow `on_top_of`, `acquired`, or `part_of` edges across several steps and keep the evidence attached at every hop.
@@ -19,7 +23,7 @@ They work well together: retrieve broadly with embeddings, then use the graph to
 
 - **Images** (photos, screenshots, video frames) with OpenGraph Image
 - **Documents** (`.txt`, `.md`, `.pdf`) with OpenGraph Text
-- **Tables** (CSV, TSV, Excel, and photos of tables) with OpenGraph Table, in preview
+- **Tables** (CSV, TSV, and Excel) with OpenGraph Table, in preview
 
 Audio and video files aren't read directly yet. For video, sample frames into a folder and build an image graph from them.
 
@@ -45,7 +49,7 @@ The packages are free and open source under the Apache-2.0 license. Extraction a
 
 ## How do I check where an answer came from?
 
-Every node keeps a link to its source. Image objects list the images they were seen in, text claims link to the document that states them, and table values keep their file, sheet, and cell.
+Image and document nodes keep a link to their source. Image objects list the images they were seen in, text claims link to the document that states them, and table graphs record the files and sheets they were built from.
 
 Ask the agent to show its evidence, or call `get_image_entities` or `get_document_entities` to inspect everything extracted from a single file.
 

@@ -4,13 +4,24 @@ import { marked } from "marked";
 import { contentPages, docsPages, docsSchema, sitePaths, siteUrl } from "../src/site-metadata.js";
 import { applyPageMeta, contentDir, renderContentPage } from "./content-pages.mjs";
 import { injectFaq } from "./faq.mjs";
+import { headingSlug } from "../src/heading-slug.js";
+import { renderLlmsText } from "./llms-text.mjs";
 import { escapeHtml as escape, injectSiteChrome } from "./site-chrome.mjs";
 
 const contentTemplate = "page.html";
 const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitePaths.map((path) => `  <url><loc>${siteUrl}${path}</loc></url>`).join("\n")}\n</urlset>\n`;
 const matchesPath = (page, path) => [page.path, page.path.slice(0, -1)].includes(path);
 
-function renderDoc(template, page, root) {
+/** Give h2 and h3 headings the ids the browser script would, so #links work in the static page. */
+function addHeadingIds(html) {
+  const used = new Map();
+  return html.replace(/<(h[23])>(.*?)<\/\1>/gs, (_, tag, inner) => {
+    const text = inner.replace(/<[^>]+>/g, "").replace(/&[a-z0-9#]+;/gi, "");
+    return `<${tag} id="${headingSlug(text, used)}">${inner}</${tag}>`;
+  });
+}
+
+export function renderDoc(template, page, root) {
   const markdown = readFileSync(resolve(root, "docs/content", page.source), "utf8");
   const heading = markdown.match(/^#\s+(.+)$/m)?.[1] || page.title;
   let content = marked.parse(markdown.replace(/^#\s+.+\n/, ""));
@@ -19,6 +30,7 @@ function renderDoc(template, page, root) {
     const target = docsPages.find((candidate) => candidate.source === source);
     return target ? `href="${target.path}"` : match;
   });
+  content = addHeadingIds(content);
   const canonical = `${siteUrl}${page.path}`;
   const title = `${page.title} | OpenGraph AI`;
   const schema = docsSchema(page, heading);
@@ -50,6 +62,11 @@ export function seoPages() {
         if (path === "/sitemap.xml") {
           res.setHeader("Content-Type", "application/xml");
           res.end(sitemap());
+          return;
+        }
+        if (path === "/llms.txt") {
+          res.setHeader("Content-Type", "text/plain; charset=utf-8");
+          res.end(renderLlmsText());
           return;
         }
         const contentPage = contentPages.find((page) => matchesPath(page, path));
@@ -84,6 +101,7 @@ export function seoPages() {
         else this.emitFile({ type: "asset", fileName: `${page.path.slice(1)}index.html`, source });
       });
       this.emitFile({ type: "asset", fileName: "sitemap.xml", source: sitemap() });
+      this.emitFile({ type: "asset", fileName: "llms.txt", source: renderLlmsText() });
     },
   };
 }

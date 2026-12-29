@@ -1,9 +1,10 @@
 // OpenGraph Table: the camera dollies across two spreadsheets, the same
 // supplier lights up in both and merges into one node, then Claude asks which
-// supplier costs the most and the cited sheet lights up.
+// supplier costs the most and both files behind the graph light up. Table graphs
+// record their files, not cells, so no cell stays marked once Claude answers.
 import { askCamera, askTiming, claudeBeat, claudePanel, CLAUDE_SHOTS, CLAUDE_SLOT, WORLD } from "../claude.js";
 import { EASE } from "../engine.js";
-import { appWindow, cite, dim, drawEdges, el, flyNode, glow, graph, place, posIn, sheet } from "../parts.js";
+import { appWindow, cite, drawEdges, el, flyNode, glow, graph, place, posIn, sheet } from "../parts.js";
 
 const SHEET = { y: 96, w: 540, h: 236 };
 const SUPPLIERS = {
@@ -24,9 +25,11 @@ const ASK = {
   task: "Rank suppliers",
   prompt: "Which supplier costs the most?",
   calls: [{ server: "OpenGraph", tool: "query_graph" }],
-  answer: "Acme Robotics, from the `total_cost` column of `q3-costs.csv`.",
+  answer: "Acme Robotics costs the most, at 412,000. The graph was built from `suppliers.xlsx` and `q3-costs.csv`.",
 };
 const ASK_AT = 8.0;
+// Cells are lit only while the build reads them.
+const READ_UNTIL = ASK_AT - 0.2;
 const { citeAt } = askTiming(ASK_AT, ASK);
 const DURATION = Math.ceil(citeAt + 2.3);
 const ask = askCamera(ASK_AT, ASK, DURATION);
@@ -78,7 +81,7 @@ export default {
     track(costs.el, show(3.5, { transform: "translateY(24px) scale(.97)" }));
 
     // Beat 2: the matching rows light up and the two records become one node.
-    glow(ctx, [suppliers.cells[0][0], costs.cells[0][0]], 4.9);
+    glow(ctx, [suppliers.cells[0][0], costs.cells[0][0]], 4.9, READ_UNTIL);
     const centre = (cell) => {
       const { x, y, w, h } = posIn(world, cell);
       return { x: x + w / 2, y: y + h / 2 };
@@ -90,15 +93,15 @@ export default {
       [5.7, { opacity: 1, transform: start, easing: EASE }], [6.4, { opacity: 1, transform: "none" }], [6.6, { opacity: 0, transform: "none" }],
     ]);
     flyNode(ctx, memory.nodes.get("acme"), centre(suppliers.cells[0][0]), 5.6);
-    glow(ctx, [suppliers.cells[0][1]], 6.6);
-    glow(ctx, [costs.cells[0][1]], 6.9);
+    glow(ctx, [suppliers.cells[0][1]], 6.6, READ_UNTIL);
+    glow(ctx, [costs.cells[0][1]], 6.9, READ_UNTIL);
     flyNode(ctx, memory.nodes.get("part"), centre(suppliers.cells[0][1]), 6.7);
     flyNode(ctx, memory.nodes.get("cost"), centre(costs.cells[0][1]), 7.0);
     drawEdges(ctx, memory.edges, 7.3);
 
-    // Beat 3: Claude asks; the costs sheet it cites lights up.
+    // Beat 3: Claude asks; both files the graph was built from light up.
     const beat = claudeBeat(ctx, panel, ASK_AT);
+    cite(ctx, suppliers, beat.citeAt + 0.1);
     cite(ctx, costs, beat.citeAt + 0.1);
-    dim(ctx, suppliers, beat.citeAt + 0.1);
   },
 };

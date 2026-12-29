@@ -57,17 +57,22 @@ Keyword search can locate images tagged with “person” or “umbrella.” A g
 
 The graph follows the extracted `holding` relationship and returns the source images supporting the match. The answer names the image files it relied on.
 
+## Trace a node to its source
+
+Merged nodes keep a `seen_in` list of every image they came from. On the main branch, the `get_provenance` tool returns those source images for any node, along with the direct edges between them. It ships with the next PyPI release.
+
 ## Limits worth knowing
 
 - **Images leave your machine during a build.** Extraction calls a hosted vision model, so build time and cost grow with the number of images. The graph itself is stored locally.
 - **Merging is by label, not identity.** Two different red mugs in two photos become one `mug` node seen in both. OpenGraph groups what looks the same; it does not track individual objects.
 - **The vocabularies are deliberately small.** A relationship outside the set, such as "pouring into", is not recorded as an edge.
+- **Every build starts fresh.** Running `build` again reprocesses all images in the folder and replaces the graph. Images in subfolders are not read.
 - **Still images only.** For video, sample frames into a folder first. The [image and video search](/use-cases/image-video-search/) page shows how.
 - **Alpha software.** The graph format may change between releases.
 
 ## Current scope
 
-This section describes the image package. Documents and tables have their own packages, with overviews under [OpenGraph Text](../opengraph-text/README.md) and [OpenGraph Table](../opengraph-table/README.md). The wider project is building toward a shared graph layer that also covers audio and video.
+This section describes the image package. Documents and tables have their own packages, with overviews under [OpenGraph Text](../opengraph-text/README.md) and [OpenGraph Table](../opengraph-table/README.md). Audio support is in early development and can't be used yet.
 
 ## Continue building
 

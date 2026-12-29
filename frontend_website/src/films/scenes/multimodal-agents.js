@@ -101,8 +101,9 @@ export default {
     track(roof.el, show(0.9, { transform: "translate(60px, -20px) scale(.95)" }));
     servers.forEach((chip, index) => track(chip, show(1.3 + index * 0.2, { transform: "translateY(8px)" })));
 
-    // Beat 2: the camera visits each source as its evidence is marked.
-    glow(ctx, [reports.cells[1][1], reports.cells[2][1]], 3.5);
+    // Beat 2: the camera visits each source as its evidence is marked. The table's
+    // cells clear before the ask: its graph records files, not cells.
+    glow(ctx, [reports.cells[1][1], reports.cells[2][1]], 3.5, ASK_AT);
     highlight(ctx, manual.marks[0], 5.1);
     snapBoxes(ctx, found, 6.5, DURATION - 1.2);
 

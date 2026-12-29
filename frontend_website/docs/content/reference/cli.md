@@ -1,54 +1,89 @@
-# CLI reference
+# CLI command reference
 
-Use the CLI to build and inspect image graphs directly from a terminal. Run `opengraph-image --help` in your installed version for the complete option list.
+Each package installs its own command. Run any of them with `--help` to see the options in your installed version.
 
-## Build
+| Command | `opengraph-image` | `opengraph-text` | `opengraph-table` |
+| --- | --- | --- | --- |
+| `build` | Yes | Yes | Yes |
+| `summary` | Yes | Yes | Yes |
+| `query` | Yes | Yes | Yes |
+| `visualize` | Yes | From source only | No |
+| `ingest` | No | No | Yes |
 
-Create or rebuild a graph for a folder of images:
+`build`, `query`, and `ingest` call the Anthropic API and need `ANTHROPIC_API_KEY`.
+
+## `opengraph-image`
+
+### `build`
 
 ```bash
 opengraph-image build ./photos
 ```
 
-The default output is written inside the source folder:
+Reads every image directly inside the folder, then writes `graph.json` and `graph.html` to `./photos/opengraph-out/`. Running it again reprocesses every image and replaces the graph.
 
-```text
-./photos/opengraph-out/graph.json
-```
-
-## Summary
-
-Inspect the graph associated with a source folder:
+### `summary`
 
 ```bash
 opengraph-image summary ./photos
 ```
 
-Use this after a build to confirm that the graph contains the sources and extracted structure you expect.
+Prints graph statistics as JSON. Takes the source folder, not the graph file.
 
-## Query
-
-Ask a natural-language question against a graph file:
+### `visualize`
 
 ```bash
-opengraph-image query "What's happening in the park photos?" \
-  --graph ./photos/opengraph-out/graph.json
+opengraph-image visualize ./photos
 ```
 
-## A repeatable workflow
+Rebuilds `graph.html` from an existing `graph.json` without calling the API.
+
+### `query`
 
 ```bash
-# 1. Build
-opengraph-image build ./photos
-
-# 2. Inspect
-opengraph-image summary ./photos
-
-# 3. Ask
 opengraph-image query "Which photos show a person near water?" \
   --graph ./photos/opengraph-out/graph.json
 ```
 
+`--graph` defaults to `./opengraph-out/graph.json` in the current folder.
+
+## `opengraph-text`
+
+```bash
+opengraph-text build ./reports
+opengraph-text summary ./reports
+opengraph-text query "Which companies does Acme collaborate with?" \
+  --graph ./reports/opengraph-out/graph.json
+```
+
+The arguments match `opengraph-image`. Version 0.1.0 on PyPI writes `graph.json` only. The version on the main branch also writes `graph.html` and adds `opengraph-text visualize ./reports`.
+
+## `opengraph-table`
+
+The preview commands differ slightly: `summary` and `query` take the path to `graph.json`, and the question is an option.
+
+```bash
+opengraph-table build ./tables
+opengraph-table summary ./tables/opengraph-out/graph.json
+opengraph-table query ./tables/opengraph-out/graph.json \
+  --question "Which suppliers renew this year?"
+```
+
+| Option | Command | What it does |
+| --- | --- | --- |
+| `--output` | `build` | Path prefix for the graph file. Defaults to `<folder>/opengraph-out/graph` |
+| `--question`, `-q` | `query` | The question to ask. Required |
+| `--graph`, `-g` | `ingest` | The existing `graph.json` to add to. Required |
+
+### `ingest`
+
+Adds a folder of new tables to an existing graph:
+
+```bash
+opengraph-table ingest ./tables-october \
+  --graph ./tables/opengraph-out/graph.json
+```
+
 ## Move to an agent workflow
 
-When you want Claude to select and run these operations conversationally, [connect the MCP server](../getting-started/claude-mcp.md).
+To let an agent choose and run these operations for you, [connect the MCP server](../getting-started/claude-mcp.md).
