@@ -123,10 +123,6 @@
   --pdf-rule: #e6e2da;
   --pdf-muted: #8a857b;
   --pdf-heading: #1f1e1b;
-  --pdf-figure-ink: #6b675f;
-  --pdf-figure-grid: #ece9e3;
-  --pdf-figure-axis: #a9a49a;
-  --pdf-figure-line: #9a958c;
 
   /* Spreadsheet. */
   --sheet-line: #dadce0;
@@ -140,8 +136,6 @@
 
   /* Bento scenes. */
   --shot-fill-default: #a99c88;
-  --scene-rec-red: #ff5b4f;
-  --scene-query-ink: #a9c0ff;
   --scene-ok-green: #2f9e5b;
 
   /* Product films: the chat client mockup. */

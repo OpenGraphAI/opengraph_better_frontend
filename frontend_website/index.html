@@ -167,27 +167,17 @@
             <div class="use-case-stage" id="use-case-stage" data-use-case-stage>
               <div class="use-case-slide is-active" data-use-case-slide role="group" aria-roledescription="slide" aria-label="1 of 4: Robotics">
                 <div class="use-case-scene" aria-hidden="true">
-                  <figure class="shot robot-cam-shot" style="--shot-fill: #8a8272">
+                  <figure class="shot camera-shot" style="--shot-fill: #3a2a20">
                     <div class="shot-layer">
-                      <img class="shot-img" src="/bento/kitchen-01-640.webp" srcset="/bento/kitchen-01-640.webp 640w, /bento/kitchen-01-1200.webp 1200w" sizes="(min-width: 1051px) 680px, (min-width: 701px) 46vw, 92vw" width="1600" height="1067" alt="" loading="lazy" decoding="async" data-shot-img />
-                      <div class="shot-marks">
-                        <span class="det" data-chip="inside" style="--x: 0.316; --y: 0.405; --w: 0.354; --h: 0.42"><b>tablet <i>0.97</i></b></span>
-                        <span class="det is-minor" data-chip="inside-bottom" style="--x: 0.09; --y: 0.4; --w: 0.17; --h: 0.33"><b>potted_plant <i>0.93</i></b></span>
-                        <span class="det" data-chip="inside-end" style="--x: 0.71; --y: 0.49; --w: 0.29; --h: 0.31"><b>fruit_basket <i>0.95</i></b></span>
-                        <span class="det det-cited" style="--x: 0.68; --y: 0.735; --w: 0.082; --h: 0.065"><b>mouse <i>0.89</i></b></span>
-                      </div>
+                      <img class="shot-img" src="/assets/Carousel_1.jpeg" width="1344" height="756" alt="" loading="lazy" decoding="async" data-shot-img />
                     </div>
-                    <figcaption class="robot-cam-hud">
-                      <span class="robot-cam-bar"><span class="robot-cam-feed"><i></i>head_rgb</span><span>ep03_step-025.jpg</span></span>
-                      <span class="robot-cam-query"><span>Where was the mouse?</span><code>mouse</code><em>next_to</em><code>tablet</code></span>
-                    </figcaption>
                   </figure>
                 </div>
                 <div class="use-case-copy">
-                  <h3>Robotics</h3>
+                  <h3>Robotics & Wearables</h3>
                   <p>Give robots a scene memory they can query.</p>
                   <ul>
-                    <li>Record what was on, inside, or next to what.</li>
+                    <li>Turn real-world observations into structured data.</li>
                     <li>Ask where an object was without replaying video.</li>
                     <li>Trace every answer to the camera frame behind it.</li>
                   </ul>
@@ -200,7 +190,7 @@
                   <div class="search-ui">
                     <div class="search-bar">
                       <svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" /><path d="M10.4 10.4L14 14" /></svg>
-                      <span>person holding umbrella</span>
+                      <span>A person holding umbrella</span>
                       <small>./media</small>
                     </div>
                     <p class="search-parse"><code>person</code><em>holding</em><code>umbrella</code><span>4 matches</span></p>
@@ -263,12 +253,12 @@
                     <p class="agent-ask">Which sites were marked damaged, what does the manual say to do, and do the photos show it?</p>
                     <ol class="agent-calls">
                       <li>
-                        <span class="agent-tool">opengraph-table <span>query_graph</span></span>
-                        <span class="agent-result"><span><code>north_yard</code> status “damaged”</span><small>site-reports.xlsx, Sites, row 7</small></span>
+                        <span class="agent-tool">opengraph-video <span>query_graph</span></span>
+                        <span class="agent-result"><span><code>north_yard</code> status “damaged”</span><small>site-reports.wav, Sites, 45 s</small></span>
                       </li>
                       <li>
-                        <span class="agent-tool">opengraph-text <span>query_graph</span></span>
-                        <span class="agent-result"><span>“Replace cracked roof panels within 48 hours of inspection.”</span><small>maintenance-manual.pdf</small></span>
+                        <span class="agent-tool">opengraph-audio <span>query_graph</span></span>
+                        <span class="agent-result"><span>“Replace cracked roof panels within 48 hours of inspection.”</span><small>technician_record.mp3</small></span>
                       </li>
                       <li>
                         <span class="agent-tool">opengraph-image <span>get_image_entities</span></span>
@@ -279,67 +269,32 @@
                   </div>
                 </div>
                 <div class="use-case-copy">
-                  <h3>Multimodal AI Agents</h3>
-                  <p>One agent that reasons across every format you have.</p>
+                  <h3>Multimodal agentic workflows</h3>
+                  <p>AI agent that reasons across every format you have.</p>
                   <ul>
-                    <li>Run the image, text, and table servers side by side.</li>
-                    <li>Let the agent pick the right graph for each step.</li>
+                    <li>Run the image, video, and audio servers side by side.</li>
+                    <li>Break the question into memory call.</li>
                     <li>Cite the file behind every part of the answer.</li>
                   </ul>
                   <a class="use-case-link" href="/use-cases/multimodal-agents/">Explore multimodal agents</a>
                 </div>
               </div>
 
-              <div class="use-case-slide" data-use-case-slide role="group" aria-roledescription="slide" aria-label="4 of 4: Research" aria-hidden="true" inert>
+              <div class="use-case-slide" data-use-case-slide role="group" aria-roledescription="slide" aria-label="4 of 4: Small model on devices" aria-hidden="true" inert>
                 <div class="use-case-scene" aria-hidden="true">
-                  <div class="paper-ui">
-                    <div class="paper-page">
-                      <p class="paper-section">4.2 Results</p>
-                      <p class="paper-title">Electrolyte additives and cycle life in LFP cells</p>
-                      <p class="paper-body">Cells were cycled at 1C between 2.5 and 3.65 V at 25 °C, twelve cells per batch. Both batches started at full capacity. After 500 cycles, <mark>capacity retention rose from 78% to 91% with the additive</mark>, and the gap opened after cycle 200 (Fig. 3, Table S2).</p>
-                      <p class="paper-body">Impedance growth followed the same split: baseline cells added 41% to their DC resistance by cycle 500, against 17% with the additive.</p>
-                      <span class="paper-file">cycle-life-study.pdf</span>
+                  <figure class="shot camera-shot" style="--shot-fill: #3a2a20">
+                    <div class="shot-layer">
+                      <img class="shot-img" src="/assets/Carousel_4.webp" width="1344" height="756" alt="" loading="lazy" decoding="async" data-shot-img />
                     </div>
-                    <div class="paper-evidence">
-                      <figure class="paper-figure">
-                        <svg viewBox="0 0 200 92">
-                          <path class="paper-grid" d="M26 8H192M26 30H192M26 52H192" />
-                          <path class="paper-axis" d="M26 4V74H192" />
-                          <text x="22" y="10" text-anchor="end">100</text>
-                          <text x="22" y="32" text-anchor="end">90</text>
-                          <text x="22" y="54" text-anchor="end">80</text>
-                          <text x="22" y="76" text-anchor="end">70</text>
-                          <text x="26" y="84" text-anchor="middle">0</text>
-                          <text x="109" y="84" text-anchor="middle">250</text>
-                          <text x="192" y="84" text-anchor="middle">500</text>
-                          <text x="109" y="91" text-anchor="middle">Cycle</text>
-                          <polyline class="paper-line paper-line-base" points="26,8 59,15 92,23 109,34 126,39 159,48 192,55" />
-                          <polyline class="paper-line paper-line-cited" points="26,8 59,10 92,15 109,18 126,20 159,24 192,28" />
-                          <text x="190" y="22" text-anchor="end">additive</text>
-                          <text x="190" y="64" text-anchor="end">baseline</text>
-                        </svg>
-                        <figcaption><code>fig-3.png</code><span>has_text “Capacity retention (%)”</span></figcaption>
-                      </figure>
-                      <figure class="paper-sheet">
-                        <table>
-                          <thead><tr><th>Cycle</th><th>Baseline</th><th>Additive</th></tr></thead>
-                          <tbody>
-                            <tr><th>250</th><td>88.2</td><td>95.6</td></tr>
-                            <tr><th>500</th><td>78.4</td><td class="is-cited">91.1</td></tr>
-                          </tbody>
-                        </table>
-                        <figcaption><code>supplement.xlsx</code><span>sheet S2, row 14</span></figcaption>
-                      </figure>
-                    </div>
-                  </div>
+                  </figure>
                 </div>
                 <div class="use-case-copy">
-                  <h3>Research</h3>
-                  <p>Connect papers, figures, and data.</p>
+                  <h3>Small model on devices</h3>
+                  <p>Runs on every frame, locally, continuously.</p>
                   <ul>
-                    <li>Link claims, figures, and data tables in one graph.</li>
-                    <li>Explore connections across findings and concepts.</li>
-                    <li>Trace every answer back to the file it came from.</li>
+                    <li>Fine-tune on Google Gemma 4 E4B model.</li>
+                    <li>A compact, schema-faithful model on every frame.</li>
+                    <li>A fraction of the cost and latency of a large cloud model.</li>
                   </ul>
                   <a class="use-case-link" href="/use-cases/research/">Explore research</a>
                 </div>
