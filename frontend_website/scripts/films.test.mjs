@@ -167,3 +167,14 @@ test("while the film loads, its stage holds the hero: the specimen is only for n
   assert.match(css, /\.page-film\.is-failed \.specimen \{\s*display: block;/, "a film that fails to load must fall back to the specimen");
   assert.match(template, /<noscript>\s*<style>[^<]*\.page-film \.specimen \{\s*display: block;[^<]*\.page-film \.film-stage \{\s*display: none;[^<]*<\/style>\s*<\/noscript>/, "without JavaScript the specimen must show instead of an empty stage");
 });
+
+test("table demos cite files and sheets, because table graphs do not record cells", () => {
+  const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.doesNotMatch(home, /source_cells|row_index|\.xlsx[^<]*, row \d/, "the home page shows a cell-level citation");
+  for (const name of ["opengraph-table", "multimodal-agents"]) {
+    const scene = readFileSync(new URL(`../src/films/scenes/${name}.js`, import.meta.url), "utf8");
+    for (const [call] of scene.matchAll(/glow\(ctx, \[.*?\], [\d.]+.*?\);/g)) {
+      assert.match(call, /, (READ_UNTIL|ASK_AT)\);$/, `${name}: cells stay lit while Claude answers: ${call}`);
+    }
+  }
+});

@@ -89,7 +89,7 @@ export const productPages = [
     facts: ["Preview · not yet on PyPI", "Python 3.11+", "5 MCP tools"],
     primaryCta: { label: "View on GitHub", href: `${repoUrl}/tree/main/opengraph-table` },
     secondaryCta: { label: "Talk to us", href: "/#about" },
-    film: { name: "opengraph-table", label: "Film: two spreadsheets open side by side, the Acme Robotics rows in both merge into one graph node with its part and cost, then Claude Code asks which supplier costs the most and the cited total_cost cell in q3-costs.csv lights up." },
+    film: { name: "opengraph-table", label: "Film: two spreadsheets open side by side, the Acme Robotics rows in both merge into one graph node with its part and cost, then Claude Code asks which supplier costs the most, answers Acme Robotics at 412,000, and both files the graph was built from light up." },
     specimen: {
       commands: ["opengraph-table build ./tables"],
       inputs: ["suppliers.xlsx", "q3-costs.csv", "renewals.tsv"],
