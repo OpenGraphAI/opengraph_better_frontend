@@ -13,7 +13,8 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+/* Keeps keyboard-focused links clear of the docked Ask bar. */
+html { scroll-behavior: smooth; scroll-padding-bottom: 110px; }
 
 body {
   min-width: 320px;
@@ -332,7 +333,33 @@ svg { width: 1em; height: 1em; }
   width: min(100%, 760px);
   min-width: 0;
   justify-self: center;
-  padding: 34px 48px 142px;
+  display: flex;
+  min-height: calc(100vh - var(--docs-header-height));
+  flex-direction: column;
+  padding: 34px 48px 0;
+}
+
+/* Holds the Ask bar at the bottom of the text column. The solid background means
+   text stops above the bar instead of running underneath it. */
+.docs-ask-dock {
+  position: sticky;
+  z-index: 45;
+  /* Lifted above the on-screen keyboard; docs.js measures it. */
+  bottom: var(--docs-keyboard-inset, 0px);
+  margin: auto -48px 0;
+  padding: 12px 48px 20px;
+  background: var(--docs-bg);
+}
+
+.docs-ask-dock::before {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: 24px;
+  background: linear-gradient(to top, var(--docs-bg), transparent);
+  content: "";
+  pointer-events: none;
 }
 
 .docs-breadcrumbs {
@@ -673,7 +700,7 @@ svg { width: 1em; height: 1em; }
   align-items: stretch;
   justify-content: space-between;
   gap: 14px;
-  margin-top: 58px;
+  margin-block: 58px 36px;
   padding-top: 24px;
   border-top: 1px solid var(--docs-border);
 }
@@ -716,13 +743,10 @@ svg { width: 1em; height: 1em; }
 .docs-pager .pager-next b { justify-content: flex-end; }
 
 .docs-assistant {
-  position: fixed;
+  position: relative;
   isolation: isolate;
-  z-index: 45;
-  right: 50%;
-  /* Lifted above the on-screen keyboard; docs.js measures it. */
-  bottom: calc(20px + var(--docs-keyboard-inset, 0px));
-  width: min(520px, calc(100vw - 32px));
+  width: min(520px, 100%);
+  margin-inline: auto;
   overflow: hidden;
   border: 1px solid rgb(255 255 255 / 0.2);
   border-radius: 22px;
@@ -736,8 +760,6 @@ svg { width: 1em; height: 1em; }
     inset 0 1px 1px rgb(255 255 255 / 0.23),
     inset 0 -16px 36px rgb(0 0 0 / 0.2),
     inset 0 0 20px rgb(255 255 255 / 0.02);
-  transform: translateX(50%);
-  backdrop-filter: blur(28px) saturate(145%) contrast(108%);
   transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
@@ -963,7 +985,8 @@ svg { width: 1em; height: 1em; }
     background: rgba(0, 0, 0, 0.56);
   }
   .docs-menu-open .docs-backdrop { display: block; }
-  .docs-main { width: min(100%, 760px); padding: 28px 24px 138px; }
+  .docs-main { width: min(100%, 760px); margin-inline: auto; padding: 28px 24px 0; }
+  .docs-ask-dock { margin-inline: -24px; padding-inline: 24px; }
 }
 
 @media (max-width: 580px) {
@@ -972,6 +995,7 @@ svg { width: 1em; height: 1em; }
   .header-action { width: 34px; padding: 0; }
   .header-action span { display: none; }
   .docs-main { padding-inline: 18px; }
+  .docs-ask-dock { margin-inline: -18px; padding: 10px 10px 12px; }
   .docs-breadcrumbs { margin-bottom: 10px; }
   .docs-page-heading h1 { font-size: 34px; }
   .docs-page-actions { gap: 9px; }
@@ -984,7 +1008,7 @@ svg { width: 1em; height: 1em; }
   .code-block { margin-inline: -6px; }
   .code-action span { display: none; }
   .code-action { width: 29px; height: 29px; justify-content: center; padding: 0; }
-  .docs-assistant { bottom: calc(12px + var(--docs-keyboard-inset, 0px)); width: calc(100vw - 20px); border-radius: 18px; }
+  .docs-assistant { width: 100%; border-radius: 18px; }
   .docs-assistant::after { border-radius: 15px; }
   .docs-assistant-input-shell textarea { padding-inline: 0; }
   .docs-assistant-toolbar { padding-inline: 0; }
