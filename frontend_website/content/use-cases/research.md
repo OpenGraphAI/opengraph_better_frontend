@@ -27,7 +27,7 @@ agent: Three claims, from smith-2024.pdf, patel-2023.pdf, and lee-2025.pdf, quot
 ## Figures and supplementary data
 ### Figures and tables, through their own graphs.
 
-Figures go through [OpenGraph Image](/products/opengraph-image/), which records visible objects and the text inside the image, such as axis labels, legends, and annotations; it describes what a figure shows, not the plotted values behind it. Supplementary tables go through [OpenGraph Table](/products/opengraph-table/) (preview), which keeps every entity and metric tied to its file, sheet, and cell. Register the servers together and a research agent can move between them, as the [multimodal agents](/use-cases/multimodal-agents/) page shows.
+Figures go through [OpenGraph Image](/products/opengraph-image/), which records visible objects and the text inside the image, such as axis labels, legends, and annotations; it describes what a figure shows, not the plotted values behind it. Supplementary tables go through [OpenGraph Table](/products/opengraph-table/) (preview), which links the entities and metrics they share and records the source files. Register the servers together and a research agent can move between them, as the [multimodal agents](/use-cases/multimodal-agents/) page shows.
 
 ```visual:edges
 fig3-retention.png | has_text | "Weeks since enrollment" | 0.90
@@ -38,7 +38,7 @@ supp-table-2.xlsx | contains_metric | dropout_rate
 ## Provenance by default
 ### Every answer traces back to its source in one step.
 
-Every claim links to a document, every table value to a sheet and cell, and every visual entity to an image. A reviewer can trace any answer back to its source instead of trusting a summary.
+Every claim links to a document, every visual entity to an image, and every table graph to its source files. A reviewer can trace any answer back to its source instead of trusting a summary.
 
 ## Good to know
 

@@ -9,32 +9,20 @@ import "./tailwind.css";
 import "./docs.css";
 import { docsPages, docsSchema, siteUrl } from "./site-metadata.js";
 
-import summaryMarkdown from "../docs/content/SUMMARY.md?raw";
-import introductionMarkdown from "../docs/content/README.md?raw";
-import quickstartMarkdown from "../docs/content/getting-started/quickstart.md?raw";
-import claudeMcpMarkdown from "../docs/content/getting-started/claude-mcp.md?raw";
-import contextGraphsMarkdown from "../docs/content/concepts/context-graphs.md?raw";
-import imageOverviewMarkdown from "../docs/content/opengraph-image/README.md?raw";
-import textOverviewMarkdown from "../docs/content/opengraph-text/README.md?raw";
-import tableOverviewMarkdown from "../docs/content/opengraph-table/README.md?raw";
-import mcpToolsMarkdown from "../docs/content/reference/mcp-tools.md?raw";
-import cliMarkdown from "../docs/content/reference/cli.md?raw";
+import { headingSlug } from "./heading-slug.js";
 
-const markdownBySource = {
-  "README.md": introductionMarkdown,
-  "getting-started/quickstart.md": quickstartMarkdown,
-  "getting-started/claude-mcp.md": claudeMcpMarkdown,
-  "concepts/context-graphs.md": contextGraphsMarkdown,
-  "opengraph-image/README.md": imageOverviewMarkdown,
-  "opengraph-text/README.md": textOverviewMarkdown,
-  "opengraph-table/README.md": tableOverviewMarkdown,
-  "reference/mcp-tools.md": mcpToolsMarkdown,
-  "reference/cli.md": cliMarkdown,
-};
+// Every page under docs/content, keyed by its path inside that folder.
+const contentRoot = "../docs/content/";
+const markdownBySource = Object.fromEntries(
+  Object.entries(import.meta.glob("../docs/content/**/*.md", { query: "?raw", import: "default", eager: true }))
+    .map(([path, markdown]) => [path.slice(contentRoot.length), markdown]),
+);
+const summaryMarkdown = markdownBySource["SUMMARY.md"];
 
 const pageIcons = {
   introduction: "book-open",
   "getting-started/quickstart": "lightning",
+  "getting-started/text-quickstart": "file-text",
   "getting-started/claude-mcp": "plug",
   "concepts/context-graphs": "graph",
   "opengraph-image/overview": "image",
@@ -42,6 +30,8 @@ const pageIcons = {
   "opengraph-table/overview": "table",
   "reference/mcp-tools": "wrench",
   "reference/cli": "terminal-window",
+  "reference/graph-format": "file-code",
+  "reference/troubleshooting": "wrench",
 };
 
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
@@ -200,16 +190,6 @@ function normalizeSourcePath(source, href) {
   } catch {
     return href;
   }
-}
-
-function headingSlug(text, used) {
-  const base = text.toLowerCase().trim()
-    .replace(/[^a-z0-9\s-]/g, "")
-    .replace(/\s+/g, "-")
-    .replace(/-+/g, "-") || "section";
-  const count = used.get(base) || 0;
-  used.set(base, count + 1);
-  return count ? `${base}-${count + 1}` : base;
 }
 
 function scrollToHeading(heading) {

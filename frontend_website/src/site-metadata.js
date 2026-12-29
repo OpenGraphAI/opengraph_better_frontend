@@ -1,15 +1,20 @@
-export const siteUrl = "https://opengraphai.io";
+/* The host that serves every page. The bare domain only forwards its root, so
+   canonical links, the sitemap, and social images must all use www. */
+export const siteUrl = "https://www.opengraphai.io";
 
 export const docsPages = [
-  { slug: "introduction", path: "/docs/", source: "README.md", title: "Knowledge Graph Documentation", description: "Learn how OpenGraph AI builds queryable knowledge graphs, preserves source evidence, and gives AI agents connected context through the CLI and MCP." },
-  { slug: "getting-started/quickstart", path: "/docs/getting-started/quickstart/", source: "getting-started/quickstart.md", title: "Knowledge Graph Quickstart", description: "Install OpenGraph Image, build a knowledge graph from your images, inspect entities and relationships, and run your first evidence-backed query." },
-  { slug: "getting-started/claude-mcp", path: "/docs/getting-started/claude-mcp/", source: "getting-started/claude-mcp.md", title: "Connect Claude with MCP", description: "Connect OpenGraph AI to Claude Code or Claude Desktop with MCP. Build image knowledge graphs and query relationships from your existing agent workflow." },
-  { slug: "concepts/context-graphs", path: "/docs/concepts/context-graphs/", source: "concepts/context-graphs.md", title: "Context Graphs: Entities, Relationships & Evidence", description: "Understand OpenGraph AI context graphs: source nodes, entities, typed relationships, and evidence paths that agents can inspect and traverse." },
-  { slug: "opengraph-image/overview", path: "/docs/opengraph-image/overview/", source: "opengraph-image/README.md", title: "OpenGraph Image Overview", description: "Explore OpenGraph Image, the image-to-knowledge-graph implementation. Extract connected entities from image collections and access them through CLI or MCP." },
-  { slug: "opengraph-text/overview", path: "/docs/opengraph-text/overview/", source: "opengraph-text/README.md", title: "OpenGraph Text Overview", description: "OpenGraph Text turns .txt, .md, and PDF documents into a knowledge graph of entities, topics, attributes, and claims. Node types, relations, MCP tools, and limits." },
-  { slug: "opengraph-table/overview", path: "/docs/opengraph-table/overview/", source: "opengraph-table/README.md", title: "OpenGraph Table Overview", description: "Preview: OpenGraph Table turns CSV, Excel, and table images into a graph of entities, metrics, and notes with cell provenance. Parts, merging, MCP tools, and limits." },
-  { slug: "reference/mcp-tools", path: "/docs/reference/mcp-tools/", source: "reference/mcp-tools.md", title: "MCP Tools Reference", description: "Reference for OpenGraph AI MCP tools. Build and inspect image knowledge graphs, query connected entities, and return source evidence to your AI agent." },
-  { slug: "reference/cli", path: "/docs/reference/cli/", source: "reference/cli.md", title: "CLI Command Reference", description: "Use the OpenGraph Image CLI to build, inspect, and query knowledge graphs. Find command syntax, configuration options, and examples for your workflow." },
+  { slug: "introduction", path: "/docs/", source: "README.md", title: "Documentation: Knowledge Graphs for AI Agents", description: "Learn how to turn images, documents, and tables into knowledge graphs that AI agents can query over MCP or a CLI, with every answer traced to its source." },
+  { slug: "getting-started/quickstart", path: "/docs/getting-started/quickstart/", source: "getting-started/quickstart.md", title: "Build a Knowledge Graph from Images: Quickstart", description: "Install OpenGraph Image with pip, build a knowledge graph from a folder of images, explore it in your browser, and ask your first question in five steps." },
+  { slug: "getting-started/text-quickstart", path: "/docs/getting-started/text-quickstart/", source: "getting-started/text-quickstart.md", title: "Build a Knowledge Graph from PDFs and Text: Quickstart", description: "Turn a folder of PDFs, Markdown, and text files into a knowledge graph with OpenGraph Text, then ask questions across all of them from the command line." },
+  { slug: "getting-started/claude-mcp", path: "/docs/getting-started/claude-mcp/", source: "getting-started/claude-mcp.md", title: "Connect Claude and Cursor with MCP", description: "Add a knowledge graph MCP server to Claude Code, Claude Desktop, or Cursor. Copy the setup commands, pass your API key, and query graphs from your agent." },
+  { slug: "concepts/context-graphs", path: "/docs/concepts/context-graphs/", source: "concepts/context-graphs.md", title: "Context Graphs: Entities, Relationships & Evidence", description: "What a context graph is, how it compares with vector search and RAG, and how nodes, typed edges, and source files let AI agents answer multi-step questions." },
+  { slug: "opengraph-image/overview", path: "/docs/opengraph-image/overview/", source: "opengraph-image/README.md", title: "OpenGraph Image: Image to Knowledge Graph", description: "How OpenGraph Image turns photos into a knowledge graph of objects, scenes, attributes, text, and spatial relationships, plus its interfaces and limits." },
+  { slug: "opengraph-text/overview", path: "/docs/opengraph-text/overview/", source: "opengraph-text/README.md", title: "OpenGraph Text: Document Knowledge Graphs", description: "How OpenGraph Text extracts entities, topics, claims, and typed relations from .txt, .md, and PDF files, merges them across documents, and what its limits are." },
+  { slug: "opengraph-table/overview", path: "/docs/opengraph-table/overview/", source: "opengraph-table/README.md", title: "OpenGraph Table: Install, Commands, and Limits", description: "Preview: OpenGraph Table merges CSV, TSV, and Excel files into one knowledge graph of entities, metrics, and relationships. Install, commands, and limits." },
+  { slug: "reference/mcp-tools", path: "/docs/reference/mcp-tools/", source: "reference/mcp-tools.md", title: "MCP Tools Reference", description: "Every MCP tool in OpenGraph Image, Text, and Table: inputs, results, and which ones call the Anthropic API. Build, query, and inspect knowledge graphs." },
+  { slug: "reference/cli", path: "/docs/reference/cli/", source: "reference/cli.md", title: "CLI Command Reference", description: "Commands and options for opengraph-image, opengraph-text, and opengraph-table: build, summary, query, visualize, and ingest, with copy-ready examples." },
+  { slug: "reference/graph-format", path: "/docs/reference/graph-format/", source: "reference/graph-format.md", title: "Graph Format: graph.json Nodes and Edges", description: "The structure of graph.json: node types, edge relations, and fields for image, text, and table knowledge graphs, with a Python example using NetworkX." },
+  { slug: "reference/troubleshooting", path: "/docs/reference/troubleshooting/", source: "reference/troubleshooting.md", title: "Troubleshooting", description: "Fix common OpenGraph AI errors: missing API keys, ignored .env files, graph not found, empty PDF graphs, and MCP servers that will not connect." },
 ];
 
 const repoUrl = "https://github.com/OpenGraphAI/opengraph-ai";
@@ -76,18 +81,18 @@ export const productPages = [
     path: "/products/opengraph-table/",
     source: "products/opengraph-table.md",
     navLabel: "OpenGraph Table",
-    navBlurb: "Tables into graphs with cell provenance",
+    navBlurb: "Spreadsheets into one entity graph",
     badge: "Preview",
-    title: "OpenGraph Table: Spreadsheet and Table Knowledge Graphs",
-    description: "Preview: turn CSV, Excel, and table images into a knowledge graph of entities, metrics, and notes, with every value traced back to its source cell.",
-    lede: "Merge spreadsheets, CSVs, and photographed tables into one graph, and keep the sheet, row, and column behind every value.",
+    title: "OpenGraph Table: CSV and Excel Knowledge Graphs",
+    description: "Preview: turn CSV, TSV, and Excel files into one knowledge graph of entities, metrics, and relationships that AI agents can query over MCP or a CLI.",
+    lede: "Merge spreadsheets and CSVs into one graph of the companies, products, and figures they share, with the source files recorded alongside.",
     facts: ["Preview · not yet on PyPI", "Python 3.11+", "5 MCP tools"],
     primaryCta: { label: "View on GitHub", href: `${repoUrl}/tree/main/opengraph-table` },
     secondaryCta: { label: "Talk to us", href: "/#about" },
     film: { name: "opengraph-table", label: "Film: two spreadsheets open side by side, the Acme Robotics rows in both merge into one graph node with its part and cost, then Claude Code asks which supplier costs the most and the cited total_cost cell in q3-costs.csv lights up." },
     specimen: {
       commands: ["opengraph-table build ./tables"],
-      inputs: ["suppliers.xlsx", "q3-costs.csv", "whiteboard-photo.jpg"],
+      inputs: ["suppliers.xlsx", "q3-costs.csv", "renewals.tsv"],
       edges: [
         ["suppliers.xlsx", "contains_entity", "Acme Robotics"],
         ["suppliers.xlsx", "contains_column", "renewal_date"],

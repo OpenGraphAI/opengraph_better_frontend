@@ -9,7 +9,7 @@ Each package builds a graph for one modality and runs as its own MCP server, and
 
 - **OpenGraph Image** reads photos, screenshots, and sampled video frames, and returns image filenames.
 - **OpenGraph Text** reads `.txt`, `.md`, and PDF documents, and returns document paths and claims.
-- **OpenGraph Table** (preview) reads CSV, TSV, Excel, and table images, and returns the file, sheet, and cell.
+- **OpenGraph Table** (preview) reads CSV, TSV, and Excel files, and returns the entities and figures in them with the tables they came from.
 
 Install the ones you need and register them together.
 
@@ -29,7 +29,7 @@ agent: Two sites are marked damaged. The manual's procedure applies to both, and
 ## Why separate graphs help
 ### Structure survives, edges stay typed, answers stay checkable.
 
-A cell stays tied to its row and column, a claim to its document, an object to its image; nothing is flattened into undifferentiated chunks. `acquired`, `on_top_of`, and a metric's source cell mean different things, and the agent can treat them differently. Every step points to a file a person can open and check.
+A claim stays tied to its document, an object to its image, and a table graph to its source files; nothing is flattened into undifferentiated chunks. `acquired`, `on_top_of`, and a cost metric mean different things, and the agent can treat them differently. Every step points to a file a person can open and check.
 
 ```visual:chips
 acquired

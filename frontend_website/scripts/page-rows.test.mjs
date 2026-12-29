@@ -229,6 +229,7 @@ test("content pages render rows, not the old table-of-contents article", () => {
 
 test("every product has a docs overview registered for the static build, the docs app and the docs sidebar", () => {
   const docsApp = readFileSync(resolve(root, "src/docs.js"), "utf8");
+  assert.ok(docsApp.includes('import.meta.glob("../docs/content/**/*.md"'), "src/docs.js no longer loads every docs page");
   const summary = readFileSync(resolve(root, "docs/content/SUMMARY.md"), "utf8");
   for (const product of ["opengraph-image", "opengraph-text", "opengraph-table"]) {
     const source = `${product}/README.md`;
@@ -236,8 +237,6 @@ test("every product has a docs overview registered for the static build, the doc
     assert.ok(doc, `docsPages has no entry for ${source}`);
     assert.equal(doc.path, `/docs/${product}/overview/`);
     assert.ok(existsSync(resolve(root, "docs/content", source)), `${source} is missing`);
-    assert.match(docsApp, new RegExp(`"\\.\\./docs/content/${source}\\?raw"`), `src/docs.js does not import ${source}`);
-    assert.match(docsApp, new RegExp(`"${source}":`), `src/docs.js does not register ${source}`);
     assert.ok(summary.includes(`(${source})`), `SUMMARY.md does not list ${source}`);
   }
 });

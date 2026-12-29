@@ -1,6 +1,6 @@
 # OpenGraph AI website
 
-The marketing site and documentation for [OpenGraph AI](https://opengraphai.io): the
+The marketing site and documentation for [OpenGraph AI](https://www.opengraphai.io): the
 landing page, three product pages, four use-case pages and nine docs pages. Plain HTML,
 CSS and JavaScript built with Vite; see `../WEBSITE_ARCHITECTURE.md` for where everything lives.
 
@@ -14,11 +14,11 @@ npm run build   # finished site in dist/
 `node scripts/check-pages.mjs` (after a build) loads every product and use-case page at
 phone and desktop widths and fails on overflow or console errors.
 
-`npm run build` also renders all nine documentation pages and the seven product and
-use-case pages to static HTML and generates `dist/sitemap.xml`. Deploy the entire `dist/` directory with directory
+`npm run build` also renders all twelve documentation pages and the seven product and
+use-case pages to static HTML and generates `dist/sitemap.xml` and `dist/llms.txt`. Deploy the entire `dist/` directory with directory
 index support so `/docs/reference/cli/` serves its `index.html`. Existing `#/…`
 documentation links still resolve in the client. Canonicals and the sitemap use
-`https://opengraphai.io`, the site's existing public domain.
+`https://www.opengraphai.io`, the host that serves every page.
 
 The landing-page "How it works" loop is a pre-rendered video of the Three.js scene in
 `src/graph-loop/` (preview it live at `/graph-loop.html`, `?portrait` for the phone cut).

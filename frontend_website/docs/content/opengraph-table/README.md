@@ -2,45 +2,35 @@
 
 > **Preview.** OpenGraph Table is not on PyPI yet and its interfaces may change before the first release. Install it from source to try it today.
 
-`opengraph-table` reads CSV, TSV, and Excel files, plus photos and screenshots of tables, and turns them into a graph of entities, relationships, metrics, and notes. Every value keeps the file, sheet, and cell it came from.
+`opengraph-table` reads CSV, TSV, and Excel files and turns them into one graph of the entities, metrics, and relationships they describe.
 
 ## What goes in, what comes out
 
-Point the build at a folder of tables. It writes three files to `opengraph-out/`: a `graph.json` for agents and code, a `graph.html` for browsing, and a `graph.md` report for people.
+Point the build at a folder of tables. All of them are sent to Claude together, so overlapping concepts can be joined in one pass.
 
 ```text
 tables/
 ├─ suppliers.xlsx
 ├─ q3-costs.csv
-└─ whiteboard-photo.jpg
+└─ renewals.tsv
         ↓  opengraph-table build ./tables
 tables/opengraph-out/
-├─ graph.json
-├─ graph.html
-└─ graph.md
+└─ graph.json
 ```
 
-| Part | What it holds |
-| --- | --- |
-| Source | Filename, sheet name, page and table index, and when it was extracted |
-| Column | Header name and inferred type: text, numeric, date, or boolean |
-| Entity | A named thing in the table, such as a company, person, or product, with attributes and the cells it came from |
-| Relationship | A typed link between two entities, with a confidence score |
-| Metric | A sum, average, count, minimum, maximum, percentage, or custom figure |
-| Note | An insight, anomaly, validation check, or piece of context |
+The graph is a concise summary, not a copy of your data. It favors named entities, key metrics, and the most important relationships over one node per row. `graph.json` also records the source files and sheets, and counts by type. See [Graph format](../reference/graph-format.md).
 
 ## Many tables, one graph
 
-OpenGraph Table loads the existing `graph.json` first, then merges new tables into it:
-
-- **Entities deduplicate** by normalized name and type. The highest-confidence version stays canonical and edges are repointed to it, so "Acme" in the supplier sheet and "Acme" in the cost export become one node.
-- **Node IDs are scoped by source.** Two sheets that both have an `id` column never collide.
-- **New data appends.** Add next month's export without rebuilding everything:
+- **Entities deduplicate** by name and type. The highest-confidence version is kept and its duplicates' edges move to it, so "Acme" in the supplier sheet and "Acme" in the cost export become one node.
+- **New data appends.** Add next month's export to an existing graph:
 
 ```bash
 opengraph-table ingest ./tables-october \
   --graph ./tables/opengraph-out/graph.json
 ```
+
+Running `build` again on the same folder also adds to the existing graph. Delete `opengraph-out/graph.json` first if you want a clean rebuild.
 
 ## MCP tools
 
@@ -52,17 +42,20 @@ opengraph-table ingest ./tables-october \
 | `graph_summary(graph_path)` | Returns node, edge, and type counts |
 | `list_sources(graph_path)` | Lists the files and sheets behind the graph |
 
-`build_graph_from_content` is useful when a user drops a CSV into a conversation: the agent can build a graph from it without first saving the file to a folder.
+`build_graph_from_content` is useful when someone drops a CSV into a conversation: the agent can build a graph from it without saving the file to a folder first.
 
 ## Install and run
 
 ```bash
 git clone https://github.com/OpenGraphAI/opengraph-ai.git
 cd opengraph-ai/opengraph-table
-pip install -e .
+pip install -e . pillow
+export ANTHROPIC_API_KEY=your_anthropic_api_key_here
 ```
 
-With `ANTHROPIC_API_KEY` set, build and query. Note that `summary` and `query` take the path to `graph.json` directly:
+`pillow` is listed separately because the package needs it but doesn't install it yet.
+
+Then build and query. `summary` and `query` take the path to `graph.json` directly:
 
 ```bash
 opengraph-table build ./tables
@@ -74,12 +67,17 @@ opengraph-table query ./tables/opengraph-out/graph.json \
 For agents, register the MCP server:
 
 ```bash
-claude mcp add opengraph-table -- opengraph-table-mcp
+claude mcp add opengraph-table \
+  -e ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY" \
+  -- opengraph-table-mcp
 ```
 
 ## Limits worth knowing
 
-- **Table content leaves your machine during a build.** Extraction calls the Anthropic API, including for images of tables.
-- **Deduplication is heuristic.** It works on names and types, so review merged entities before relying on them for financial or compliance work.
-- **Large graphs are not tuned yet.** Graphs past roughly 10,000 nodes may be slow to build and query.
-- **Preview interfaces.** Command and tool signatures still differ slightly from OpenGraph Image and OpenGraph Text. Expect changes before the first PyPI release.
+- **Folder builds read a preview of each table.** `build` and `ingest` send the column names, the row count, and the first five rows of each file or sheet. Facts that appear only in later rows won't be in the graph. `build_graph_from_content` sends the full text you pass it.
+- **Sources are recorded for the graph as a whole.** It lists the files and sheets it was built from, but doesn't reliably link each value to its file or cell. Check important figures in the original table.
+- **Older `.xls` files need one more package.** Run `pip install xlrd`, or save the file as `.xlsx`.
+- **Images of tables aren't accepted by the CLI or MCP server yet.** Export the table to CSV first.
+- **Table content leaves your machine during a build.** Extraction calls the Anthropic API.
+- **Deduplication is heuristic.** Review merged entities before relying on them for financial or compliance work.
+- **Preview interfaces.** Commands and tool signatures differ slightly from OpenGraph Image and OpenGraph Text.

@@ -56,9 +56,10 @@ Install the package from [PyPI](https://pypi.org/project/opengraph-text/0.1.0/):
 pip install opengraph-text
 ```
 
-Set `ANTHROPIC_API_KEY` in your environment or a `.env` file, then build and ask:
+Set `ANTHROPIC_API_KEY` in your shell, then build and ask:
 
 ```bash
+export ANTHROPIC_API_KEY=your_anthropic_api_key_here
 opengraph-text build ./reports
 opengraph-text summary ./reports
 opengraph-text query "Which companies does Acme collaborate with?" \
@@ -68,12 +69,15 @@ opengraph-text query "Which companies does Acme collaborate with?" \
 Register the MCP server to use it from Claude:
 
 ```bash
-claude mcp add opengraph-text -- opengraph-text-mcp
+claude mcp add opengraph-text \
+  -e ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY" \
+  -- opengraph-text-mcp
 ```
 
 ## Limits worth knowing
 
 - **Documents leave your machine during a build.** Extraction and querying call the Anthropic API. The graph files are written locally.
+- **Long documents are cut at 10,000 words.** The build prints a warning and reads only the first part. Split longer documents into separate files.
 - **PDFs need a text layer.** PDFs are read with `pypdf`, so scanned pages without embedded text come through empty. Run OCR first.
 - **The relation set is general-purpose.** It covers people, companies, and places well. Domain links such as `cites` or `contradicts` are not in the vocabulary yet; use claims for findings instead.
 - **Merging is by name.** Two different people who share a name and type will merge. Review entity nodes when that matters.
